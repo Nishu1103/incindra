@@ -65,11 +65,12 @@
         <li><a href="how-it-works.html">How it works</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="compliance.html">Compliance</a></li>
+        <li><a href="about.html">About</a></li>
       </ul>
-      <a class="btn btn-primary nav-demo" href="demo.html">Request a demo</a>
+      <a class="btn btn-primary nav-demo" href="fitcheck/">Take the Fit Check</a>
     </nav>
     <div class="bar-end">
-      <a class="btn btn-primary head-demo" href="demo.html">Request a demo</a>
+      <a class="btn btn-primary head-demo" href="fitcheck/">Take the Fit Check</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span></button>
     </div>
   </div>
@@ -92,7 +93,7 @@
       </ol>
       <div class="api">
         <ul class="eps">
-          <li><div class="ep"><i>POST</i>/v1/records/analyze</div><h2>Medical chronology and causal links</h2><p>Send the medical records; receive a cited chronology, the causal links between findings, conflicts between providers and missing records, as structured data your platform can display or reason over.</p></li>
+          <li><div class="ep"><i>POST</i>/v1/records/analyze</div><h2>Medical timeline and graded connections</h2><p>Send the medical records; receive a cited timeline, the connections between findings with the evidence grade of each, the causation statements providers made, conflicts between providers and missing records, as structured data your platform can display or reason over.</p></li>
           <li><div class="ep"><i>POST</i>/v1/drafts/validate</div><h2>Release checks</h2><p>Send any draft with its exhibits. Totals are recomputed, every citation is confirmed to exist and say what it is cited for, dates are matched to their source, and each figure is checked against the party it belongs to. Failures come back with their exact location.</p></li>
           <li><div class="ep"><i>POST</i>/v1/consistency</div><h2>Consistency testing</h2><p>Run the same case through your system repeatedly and get an agreement rate for each finding, measured against how often two human reviewers agree on the same record.</p></li>
           <li><div class="ep"><i>GET</i>/v1/jobs/{id}/disclosure</div><h2>AI-use statement</h2><p>A plain-language record of what the system did, what the human did and the versions used, ready to attach to an award, report or file.</p></li>
@@ -117,13 +118,13 @@
     },
     {
       <span class="k">"type"</span>: <span class="s">"date_mismatch"</span>,
-      <span class="k">"location"</span>: <span class="s">"Chronology, row 17"</span>,
+      <span class="k">"location"</span>: <span class="s">"Timeline, row 17"</span>,
       <span class="k">"event_date"</span>: <span class="bad">"2023-06-10"</span>,
       <span class="k">"source_date"</span>: <span class="s">"2023-06-01 (p. 451)"</span>
     },
     {
       <span class="k">"type"</span>: <span class="s">"provider_attribution"</span>,
-      <span class="k">"location"</span>: <span class="s">"Chronology, row 22"</span>,
+      <span class="k">"location"</span>: <span class="s">"Timeline, row 22"</span>,
       <span class="k">"note"</span>: <span class="s">"Credited to neurology; source page is physical therapy (p. 388)"</span>
     }
   ],
@@ -145,10 +146,10 @@
   <section class="alt" aria-labelledby="cta-h">
     <div class="wrap band">
       <div>
-        <div class="eyebrow">Start with the chronology</div>
+        <div class="eyebrow">Platform partners</div>
         <h2 id="cta-h">See your record as a net.</h2>
       </div>
-      <a class="btn btn-primary" href="demo.html?role=platform">Request a demo</a>
+      <a class="btn btn-primary" href="demo.html?role=platform">Contact us</a>
     </div>
   </section>
 </main>
@@ -156,7 +157,7 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Incindra home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span class="word">Inc<span class="idot">ı</span>ndra</span></a>
-    <span class="foot-tag"><span>Every claim under fire. Every causal link, cited.</span><span class="tagline">Impartial · Objective · Cited</span></span>
+    <span class="foot-tag"><span>Every claim under fire. Every connection, cited.</span><span class="tagline">Impartial · Objective · Cited</span></span>
     <nav class="foot-links" aria-label="Footer">
       <ul><li><a href="platform-api.html" aria-current="page">Platform API</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="privacy.html">Privacy</a></li></ul>
     </nav>

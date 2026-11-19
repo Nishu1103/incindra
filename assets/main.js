@@ -99,19 +99,22 @@ const FORMSPREE = { demo: 'https://formspree.io/f/mnppbgqp' };
     box.className = 'play';
     svg.parentNode.insertBefore(box, svg); box.appendChild(svg);
     var at = function (e) { return new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); };
-    nodes.forEach(function (n) {
+    nodes.forEach(function (n, k) {
       var h = doc.createElement('span'), g = n.g, dx = 0, dy = 0, grab = null;
       h.className = 'handle'; h.setAttribute('aria-hidden', 'true');
       box.appendChild(h);
       var place = function (x, y) { h.style.left = x / vb.width * 100 + '%'; h.style.top = y / vb.height * 100 + '%'; };
       place(n.x, n.y);
-      h.addEventListener('pointerenter', function () { g.classList.add('hover'); });
+      // Tells the page which node is under the pointer (About lists what each system covers).
+      var ping = function () { svg.dispatchEvent(new CustomEvent('nodefocus', { detail: k })); };
+      h.addEventListener('pointerenter', function () { g.classList.add('hover'); ping(); });
       h.addEventListener('pointerleave', function () { g.classList.remove('hover'); });
       h.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
       h.addEventListener('pointerdown', function (e) {
         if (e.button) return;
         e.preventDefault();
         if (first) { first(); first = null; }
+        ping();
         g.parentNode.appendChild(g); box.appendChild(h);
         h.setPointerCapture(e.pointerId);
         var p = at(e); grab = { x: p.x - dx, y: p.y - dy };
@@ -134,11 +137,12 @@ const FORMSPREE = { demo: 'https://formspree.io/f/mnppbgqp' };
   // Edges drop their draw-in dashes once anything moves, so they can change length freely.
   function undash(els) { els.forEach(function (l) { l.style.transition = l.style.strokeDasharray = l.style.strokeDashoffset = ''; }); }
 
-  // Mapped relationships: straight edges whose ends sit on node centres.
+  // Mapped relationships: straight edges whose ends sit on node centres. A <text> right after a node is its label and moves with it.
   $$('[data-playable]').forEach(function (svg) {
     var lines = $$('[data-draw-edges] line', svg), vb = svg.viewBox.baseVal;
     playable(svg, $$(':scope > use', svg).map(function (u) {
-      var w = wrapNode(u), ox = w[1], oy = w[2], ends = [];
+      var label = u.nextElementSibling, w = wrapNode(u), ox = w[1], oy = w[2], ends = [];
+      if (label && label.tagName === 'text') w[0].appendChild(label);
       lines.forEach(function (l) {
         if (+l.getAttribute('x1') === ox && +l.getAttribute('y1') === oy) ends.push([l, 'x1', 'y1']);
         if (+l.getAttribute('x2') === ox && +l.getAttribute('y2') === oy) ends.push([l, 'x2', 'y2']);
