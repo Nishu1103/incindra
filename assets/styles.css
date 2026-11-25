@@ -70,8 +70,6 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .brand svg{width:40px;height:40px;flex:none;overflow:visible}
 .word{font-family:var(--body);font-weight:600;font-size:1.6rem;letter-spacing:-.01em;line-height:1;white-space:nowrap}
 /* the i-dot is a glass cube centred over a dotless i */
-.idot{position:relative;display:inline-block}
-.idot::after{content:"";position:absolute;left:50%;top:-.06em;width:.3em;height:.3em;transform:translateX(-50%);background:var(--cube) center/contain no-repeat}
 .site-nav ul{display:flex;gap:4px 20px;white-space:nowrap;list-style:none;margin:0;padding:0;font-family:var(--display);font-size:.95rem;font-weight:500}
 .site-nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;transition:color .15s ease}
 .site-nav a:not(.btn):hover{color:var(--fg)}
@@ -180,6 +178,8 @@ section > .wrap{padding-block:clamp(64px,8vw,104px)}
 .side-tag{font-family:var(--display);font-size:var(--step--1);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--jade)}
 .side-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .pill{display:inline-block;font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;color:var(--jade);border:1px solid rgba(110,231,183,.45);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pills .pill{white-space:normal}
 .side.expert{background:linear-gradient(180deg,#132a22,var(--raised))}
 .expert ul{list-style:none;margin:24px 0 0;padding:0}
 .expert li{padding:14px 0;border-top:1px solid var(--line)}
@@ -188,7 +188,7 @@ section > .wrap{padding-block:clamp(64px,8vw,104px)}
 .both{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--muted);font-size:.95rem}
 .both b{color:var(--fg);font-family:var(--display)}
 .soon{margin-top:16px;font-size:.88rem;color:var(--dim)}
-@media (min-width:1024px){.sides{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media (min-width:1024px){.sides{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.sides.one{grid-template-columns:minmax(0,1fr);max-width:640px}}
 
 /* analysis tree */
 .tree{margin-top:22px;background:#0B1813;border:1px solid var(--line);border-radius:14px;padding:16px 14px 12px}
@@ -204,6 +204,7 @@ section > .wrap{padding-block:clamp(64px,8vw,104px)}
   .ts-trunk .jewel{font-size:44px}
   .ts-trunk b{display:block;font-family:var(--display);font-weight:600;font-size:.95rem;line-height:1.3}
   .ts-trunk .pill{margin-top:6px}
+  .ts-trunk .pills .pill{margin-top:0;letter-spacing:.06em;font-size:.66rem;padding:2px 8px}
   .ts-branches{list-style:none;margin:6px 0 0 21px;padding:0}
   .ts-branches li{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding-left:26px;font-family:var(--display);font-weight:600;font-size:.9rem;line-height:1.25}
   .ts-branches li::before{content:"";position:absolute;left:0;top:50%;width:18px;border-top:1.6px solid rgba(110,231,183,.85)}
@@ -328,6 +329,16 @@ section > .wrap{padding-block:clamp(64px,8vw,104px)}
 .band h2{font-size:var(--step2);margin-top:12px}
 .band > h2{margin-top:0}
 .band .band-ctas{margin-top:0}
+.def{margin-top:8px;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.def dfn{font-style:normal;font-weight:600;color:var(--fg)}
+.price-line{margin-top:14px;max-width:60ch;color:var(--muted);text-wrap:pretty}
+.price-line b{color:var(--jade);font-weight:600}
+.faq{display:grid;gap:24px;margin-top:20px;max-width:76ch}
+.faq > div{padding-top:20px;border-top:1px solid var(--line)}
+.faq h4{font-size:var(--step1);margin-bottom:10px}
+.faq p{color:var(--muted)}
+.faq p + p{margin-top:10px}
+.band-line{margin-top:12px;max-width:52ch;color:var(--muted);text-wrap:pretty}
 /* Home: the Fit Check card sits straight under Who uses Incindra */
 #who{border-bottom:0}
 .fit > .wrap{padding-top:0}

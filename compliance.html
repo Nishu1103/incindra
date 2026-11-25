@@ -11,11 +11,16 @@
 <meta property="og:title" content="Compliance · Incindra">
 <meta property="og:description" content="Incindra handles protected health information under HIPAA, and its work is built to hold up to judicial scrutiny: cited, reproducible and disclosed.">
 <meta property="og:url" content="https://incindra.net/compliance.html">
-<meta property="og:image" content="OG_IMAGE_PATH">
+<meta property="og:image" content="https://www.incindra.net/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Incindra: every fact in the medical record, connected and cited to the page.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Compliance · Incindra">
 <meta name="twitter:description" content="Incindra handles protected health information under HIPAA, and its work is built to hold up to judicial scrutiny: cited, reproducible and disclosed.">
-<meta name="twitter:image" content="OG_IMAGE_PATH">
+<meta name="twitter:image" content="https://www.incindra.net/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="Incindra: every fact in the medical record, connected and cited to the page.">
 <meta name="theme-color" content="#08120F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.1 -1.1 2.2 2.2'%3E%3Cpolygon points='0,-0.95 0.823,-0.475 0,0 -0.823,-0.475' fill='%236EE7B7' fill-opacity='.30'/%3E%3Cpolygon points='0.823,-0.475 0.823,0.475 0,0.95 0,0' fill='%236EE7B7' fill-opacity='.17'/%3E%3Cpolygon points='-0.823,-0.475 0,0 0,0.95 -0.823,0.475' fill='%236EE7B7' fill-opacity='.09'/%3E%3Ccircle r='.26' fill='%23d9fff0'/%3E%3Cg stroke='%236EE7B7' stroke-width='.1' fill='none' stroke-linejoin='round'%3E%3Cline x1='0' y1='0' x2='-0.823' y2='-0.475'/%3E%3Cline x1='0' y1='0' x2='0.823' y2='-0.475'/%3E%3Cline x1='0' y1='0' x2='0' y2='0.95'/%3E%3Cpolygon points='0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +30,38 @@
 <script>document.documentElement.className+=' js'</script>
 <script src="assets/main.js" defer></script>
 <script src="assets/hero.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Where is our data hosted?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Incindra runs on Google Cloud in the US-West (Oregon) region. Our vector database is self-hosted inside that same environment rather than run by a third-party vendor. Firms that need more isolation can ask for a dedicated virtual machine."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is our data used to train models?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your identified case records are never used to train or fine-tune any model. Analysis runs on MedGemma inside our Google Cloud environment. GlassBox Writer does not send identified text to any language model or remote service. Separately, data contributed under our Contributor Terms may be used to improve our models, but only after it is de-identified under HIPAA's Expert Determination method. Re-identification codes are random tokens kept in an encrypted lookup table, separate from the de-identified data."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long is our data retained?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We keep case data for 365 days from the day of first run, then delete it. You can ask us to delete a matter's data at any time. Deleted data is removed automatically from backups within 180 days."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body data-page="compliance">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +96,7 @@
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="Incindra home">
       <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg>
-      <span class="word">Inc<span class="idot">ı</span>ndra</span>
+      <span class="word">Incindra</span>
     </a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
@@ -101,18 +138,19 @@
         <div><i class="jewel lg"></i><h3>Your matter only</h3><p>Records are used for the matter they were submitted for and nothing else.</p></div>
         <div><i class="jewel lg"></i><h3>Access you can see</h3><p>Every view, change and export is logged by user and time.</p></div>
       </div>
-      <h3 class="deploy-h" id="deploy">Self-contained deployments</h3>
-      <div class="sides">
+      <h3 class="deploy-h" id="deploy">Where Incindra runs</h3>
+      <div class="sides one">
         <article class="side expert">
-          <div class="side-tag">Dedicated virtual machine</div>
-          <h4>A private instance, yours alone</h4>
-          <p>An isolated instance for your organization only, covered by the business associate agreement.</p>
+          <div class="side-tag">Secured virtual machine</div>
+          <h4>Google Cloud, US-West (Oregon)</h4>
+          <p>Incindra runs on a secured virtual machine on Google Cloud in the US-West (Oregon) region, covered by the business associate agreement.</p>
         </article>
-        <article class="side">
-          <div class="side-tag">On-premises · on request</div>
-          <h4>Inside your own network</h4>
-          <p>Incindra runs on your firm's or practice's own systems. Records never leave your network.</p>
-        </article>
+      </div>
+      <h3 class="deploy-h" id="data">Your data, plainly</h3>
+      <div class="faq">
+        <div id="hosting"><h4>Where is our data hosted?</h4><p>Incindra runs on Google Cloud in the US-West (Oregon) region. Our vector database is self-hosted inside that same environment rather than run by a third-party vendor. Firms that need more isolation can ask for a dedicated virtual machine.</p><p class="def"><dfn>Vector database</dfn>: the search index that lets Incindra find related passages anywhere in the record.</p></div>
+        <div id="training"><h4>Is our data used to train models?</h4><p>Your identified case records are never used to train or fine-tune any model. Analysis runs on MedGemma inside our Google Cloud environment. GlassBox Writer does not send identified text to any language model or remote service.</p><p>Separately, data contributed under our Contributor Terms may be used to improve our models, but only after it is de-identified under HIPAA's Expert Determination method. Re-identification codes are random tokens kept in an encrypted lookup table, separate from the de-identified data.</p></div>
+        <div id="retention"><h4>How long is our data retained?</h4><p>We keep case data for 365 days from the day of first run, then delete it. You can ask us to delete a matter's data at any time. Deleted data is removed automatically from backups within 180 days.</p></div>
       </div>
     </div>
   </section>
@@ -139,7 +177,7 @@
         <div class="ask"><h3><i class="jewel"></i>Disclosure</h3><dl>
           <dt>Was AI used?</dt><dd>The use statement says exactly where and how.</dd></dl></div>
         <div class="ask"><h3><i class="jewel"></i>Data handling</h3><dl>
-          <dt>Where did the records go?</dt><dd>Inside your own network, or to your dedicated virtual machine under a business associate agreement.</dd></dl></div>
+          <dt>Where did the records go?</dt><dd>To Incindra&rsquo;s secured virtual machine on Google Cloud in the US-West (Oregon) region, under a business associate agreement.</dd></dl></div>
         <div class="ask"><h3><i class="jewel"></i>Verification</h3><dl>
           <dt>Can the other side check it?</dt><dd>Every line points to its page.</dd></dl></div>
       </div>
@@ -195,7 +233,7 @@
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Incindra home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span class="word">Inc<span class="idot">ı</span>ndra</span></a>
+    <a class="brand" href="index.html" aria-label="Incindra home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mark"/></svg><span class="word">Incindra</span></a>
     <span class="foot-tag"><span>Every claim under fire. Every connection, cited.</span><span class="tagline">Impartial · Objective · Cited</span></span>
     <nav class="foot-links" aria-label="Footer">
       <ul><li><a href="platform-api.html">Platform API</a></li><li><a href="compliance.html" aria-current="page">Compliance</a></li><li><a href="privacy.html">Privacy</a></li></ul>
