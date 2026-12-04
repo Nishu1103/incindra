@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/styles.css">
-<script>document.documentElement.className+=' js'</script>
+<script>(function(d){d.className+=' js';try{if(localStorage.getItem('theme')==='day'){d.setAttribute('data-theme','day');var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#F5FAF7';}}catch(e){}})(document.documentElement)</script>
 <script src="assets/main.js" defer></script>
 <script src="assets/hero.js" defer></script>
 </head>
@@ -35,20 +35,20 @@
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="cOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9fff0"/><stop offset="1" stop-color="#6EE7B7"/></radialGradient>
-    <radialGradient id="cHalo"><stop offset="0" stop-color="#6EE7B7" stop-opacity=".75"/><stop offset="1" stop-color="#6EE7B7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" style="stop-color:var(--art-orb)"/><stop offset="1" style="stop-color:var(--art)"/></radialGradient>
+    <radialGradient id="cHalo"><stop offset="0" stop-opacity=".75" style="stop-color:var(--art)"/><stop offset="1" stop-opacity="0" style="stop-color:var(--art)"/></radialGradient>
     <symbol id="cube" viewBox="-1 -1 2 2" overflow="visible">
-      <polygon points="0,-0.95 0.823,-0.475 0,0 -0.823,-0.475" fill="#6EE7B7" fill-opacity=".30"/>
-      <polygon points="0.823,-0.475 0.823,0.475 0,0.95 0,0" fill="#6EE7B7" fill-opacity=".17"/>
-      <polygon points="-0.823,-0.475 0,0 0,0.95 -0.823,0.475" fill="#6EE7B7" fill-opacity=".09"/>
+      <polygon points="0,-0.95 0.823,-0.475 0,0 -0.823,-0.475" fill-opacity=".30" style="fill:var(--art)"/>
+      <polygon points="0.823,-0.475 0.823,0.475 0,0.95 0,0" fill-opacity=".17" style="fill:var(--art)"/>
+      <polygon points="-0.823,-0.475 0,0 0,0.95 -0.823,0.475" fill-opacity=".09" style="fill:var(--art)"/>
       <circle r=".62" fill="url(#cHalo)"/>
-      <g stroke="#6EE7B7" stroke-opacity=".3" stroke-width=".04"><line x1="0" y1="0" x2="0" y2="-0.95"/><line x1="0" y1="0" x2="0.823" y2="0.475"/><line x1="0" y1="0" x2="-0.823" y2="0.475"/></g>
+      <g stroke-opacity=".3" stroke-width=".04" style="stroke:var(--art)"><line x1="0" y1="0" x2="0" y2="-0.95"/><line x1="0" y1="0" x2="0.823" y2="0.475"/><line x1="0" y1="0" x2="-0.823" y2="0.475"/></g>
       <circle r=".24" fill="url(#cOrb)"/>
-      <g stroke="#6EE7B7" stroke-width=".07" fill="none" stroke-linejoin="round"><line x1="0" y1="0" x2="-0.823" y2="-0.475"/><line x1="0" y1="0" x2="0.823" y2="-0.475"/><line x1="0" y1="0" x2="0" y2="0.95"/><polygon points="0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475"/></g>
+      <g stroke-width=".07" fill="none" stroke-linejoin="round" style="stroke:var(--art)"><line x1="0" y1="0" x2="-0.823" y2="-0.475"/><line x1="0" y1="0" x2="0.823" y2="-0.475"/><line x1="0" y1="0" x2="0" y2="0.95"/><polygon points="0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475"/></g>
       <line x1="-0.5" y1="-0.4" x2="-0.12" y2="-0.62" stroke="#ffffff" stroke-opacity=".45" stroke-width=".04"/>
     </symbol>
     <symbol id="mark" viewBox="0 0 100 100" overflow="visible">
-      <g stroke="#6EE7B7" stroke-width="1.4" fill="none" stroke-linejoin="round" opacity=".85">
+      <g stroke-width="1.4" fill="none" stroke-linejoin="round" opacity=".85" style="stroke:var(--art)">
         <path d="M50,10 L84.6,30 L84.6,70 L50,90 L15.4,70 L15.4,30 Z"/>
         <path d="M50,50 L50,10 M50,50 L84.6,30 M50,50 L84.6,70 M50,50 L50,90 M50,50 L15.4,70 M50,50 L15.4,30"/>
       </g>
@@ -76,6 +76,7 @@
       <a class="btn btn-primary nav-demo" href="fitcheck/">Take the Fit Check</a>
     </nav>
     <div class="bar-end">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Day mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button>
       <a class="btn btn-primary head-demo" href="fitcheck/">Take the Fit Check</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span></button>
     </div>
@@ -192,14 +193,17 @@
   </section>
 
   <section id="fitcheck" class="fit" aria-labelledby="fit-h">
-    <div class="wrap">
+    <div class="wrap fit-grid">
       <div class="band fit-card">
         <div>
           <div class="eyebrow">Fit Check</div>
           <h2 id="fit-h">Are you positioned for the AI challenges of today and tomorrow?</h2>
-          <p class="lede">An eight-minute check of where your practice stands.</p>
+          <p class="lede">A five-minute check of where your practice stands.</p>
         </div>
         <a class="btn btn-primary" href="fitcheck/">Is Incindra a good fit for you?</a>
+      </div>
+      <div class="fit-vid">
+        <div class="vid" data-yt="UtP491YF9t0" data-n="Intro" data-title="Introduction" data-len="5 min"></div>
       </div>
     </div>
   </section>

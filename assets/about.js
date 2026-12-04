@@ -1,4 +1,4 @@
-/* About page: chapter videos (YouTube loads only on play), chapter bar, tabs, the depth figure and the nine-systems list. */
+/* About page: chapter bar, tabs, the depth figure and the nine-systems list. */
 (function () {
   'use strict';
   var doc = document;
@@ -10,38 +10,6 @@
     var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { ob.unobserve(e.target); fn(e.target); } }); }, { rootMargin: '0px 0px -15% 0px' });
     ob.observe(el);
   }
-
-  /* Chapter videos: a poster until play is pressed, then the youtube-nocookie player. A placeholder ID shows "Video coming soon".
-     Starting one video returns any other playing video to its poster, so two never play at once. */
-  var stopPlaying = null;
-  $$('.vid').forEach(function (v) {
-    var id = v.getAttribute('data-yt'), title = v.getAttribute('data-title'), len = v.getAttribute('data-len');
-    var ok = /^[\w-]{11}$/.test(id) && id.indexOf('YT_') !== 0;
-    var poster = doc.createElement(ok ? 'button' : 'div');
-    poster.className = 'vid-poster' + (ok ? '' : ' is-soon');
-    if (ok) { poster.type = 'button'; poster.setAttribute('aria-label', 'Play video: ' + title + ', ' + len); }
-    poster.innerHTML = '<span class="vid-n" aria-hidden="true"></span><span class="vid-meta"><b></b><span></span></span>' +
-      (ok ? '<span class="vid-play" aria-hidden="true"></span>' : '<span class="pill">Video coming soon</span>');
-    poster.querySelector('.vid-n').textContent = v.getAttribute('data-n');
-    poster.querySelector('.vid-meta b').textContent = title;
-    poster.querySelector('.vid-meta span').textContent = 'Narrated by Incindra · ' + len;
-    v.appendChild(poster);
-    if (!ok) return;
-    var yt = doc.createElement('a');
-    yt.className = 'vid-yt'; yt.href = 'https://www.youtube.com/watch?v=' + id; yt.target = '_blank'; yt.rel = 'noopener';
-    yt.textContent = 'Watch on YouTube';
-    v.parentNode.insertBefore(yt, v.nextSibling);
-    poster.addEventListener('click', function () {
-      if (stopPlaying) stopPlaying();
-      stopPlaying = function () { v.replaceChildren(poster); v.classList.remove('playing'); stopPlaying = null; };
-      var f = doc.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-      f.title = title + ' (video)';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-      v.replaceChildren(f); v.classList.add('playing'); f.focus();
-    });
-  });
 
   /* Chapter bar: the chapter being read is marked, and the bar fills with progress through the chapters */
   var bar = doc.querySelector('.chapters');

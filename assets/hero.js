@@ -3,7 +3,13 @@
    Home draws the whole network on a canvas. Compliance keeps its static SVG lattice and overlays the ignition only. */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var JADE = '110,231,183';
+  // Colours come from the page's CSS (night or day), read again when the mode changes.
+  var JADE, BG, TINT;
+  function colours(){var cs=getComputedStyle(document.documentElement),v=function(n,d){return cs.getPropertyValue(n).trim()||d;};
+    JADE=v('--glow','110,231,183'); BG=v('--bg-rgb','8,18,15'); TINT=document.documentElement.getAttribute('data-theme')==='day'?'.10':'.30';}
+  colours();
+  var redraws=[];
+  document.addEventListener('themechange',function(){colours();redraws.forEach(function(f){f();});});
 
   // The glass cube with a sphere of light, drawn to match the logo's nodes. r = half-size in px, o = opacity.
   var TOP=[[0,-0.95],[0.823,-0.475],[0,0],[-0.823,-0.475]], RIGHT=[[0.823,-0.475],[0.823,0.475],[0,0.95],[0,0]], LEFT=[[-0.823,-0.475],[0,0],[0,0.95],[-0.823,0.475]];
@@ -129,7 +135,7 @@
         var ctx=prep(heroCanvas,1); if(!ctx) return;
         var w=heroCanvas.clientWidth,h=heroCanvas.clientHeight,p=first?0:pulse(t||0);
         var cx=opt.cx(w,h), cy=opt.cy(w,h), s=opt.s(w,h), reach=opt.reach(w,h), hot=home.heat.get;
-        var g=ctx.createRadialGradient(cx,cy,0,cx,cy,reach); g.addColorStop(0,'rgba(4,120,87,.30)'); g.addColorStop(1,'rgba(8,18,15,0)');
+        var g=ctx.createRadialGradient(cx,cy,0,cx,cy,reach); g.addColorStop(0,'rgba(4,120,87,'+TINT+')'); g.addColorStop(1,'rgba('+BG+',0)');
         ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
         var pts=home.pts=lattice(cx,cy,s,-s,-s,w+s,h+s); home.s=s;
         var f=function(x,y){return Math.max(0.05,1-Math.hypot(x-cx,y-cy)/reach);};
@@ -151,6 +157,7 @@
       }};
     home.heat=new Heat();
     home.draw(0,true);
+    redraws.push(function(){home.draw(performance.now());});
     run(heroCanvas,heroCanvas.closest('.hero')||heroCanvas.parentNode,home);
   }
 
@@ -183,6 +190,7 @@
       }};
     over.heat=new Heat();
     over.draw();
+    redraws.push(function(){over.draw();});
     run(glow,hero,over);
   }
 })();

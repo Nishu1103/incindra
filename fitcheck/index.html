@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Incindra Fit Check</title>
-<meta name="description" content="The opposing side may already use AI to read the medical records. Thirty short questions show where you stand, and whether Incindra fits your cases.">
+<meta name="description" content="The opposing side may already use AI to read the medical records. Fourteen short questions show where you stand, and whether Incindra fits your cases.">
 <link rel="canonical" href="https://incindra.net/fitcheck/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Incindra">
 <meta property="og:title" content="Incindra Fit Check">
-<meta property="og:description" content="The opposing side may already use AI to read the medical records. Thirty short questions show where you stand, and whether Incindra fits your cases.">
+<meta property="og:description" content="The opposing side may already use AI to read the medical records. Fourteen short questions show where you stand, and whether Incindra fits your cases.">
 <meta property="og:url" content="https://incindra.net/fitcheck/">
 <meta property="og:image" content="https://www.incindra.net/assets/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -18,10 +18,11 @@
 <meta property="og:image:alt" content="Incindra: every fact in the medical record, connected and cited to the page.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Incindra Fit Check">
-<meta name="twitter:description" content="The opposing side may already use AI to read the medical records. Thirty short questions show where you stand, and whether Incindra fits your cases.">
+<meta name="twitter:description" content="The opposing side may already use AI to read the medical records. Fourteen short questions show where you stand, and whether Incindra fits your cases.">
 <meta name="twitter:image" content="https://www.incindra.net/assets/og-image.jpg">
 <meta name="twitter:image:alt" content="Incindra: every fact in the medical record, connected and cited to the page.">
 <meta name="theme-color" content="#08120F">
+<script>try{if(localStorage.getItem('theme')==='day'){document.documentElement.setAttribute('data-theme','day');document.querySelector('meta[name="theme-color"]').content='#F5FAF7';}}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.1 -1.1 2.2 2.2'%3E%3Cpolygon points='0,-0.95 0.823,-0.475 0,0 -0.823,-0.475' fill='%236EE7B7' fill-opacity='.30'/%3E%3Cpolygon points='0.823,-0.475 0.823,0.475 0,0.95 0,0' fill='%236EE7B7' fill-opacity='.17'/%3E%3Cpolygon points='-0.823,-0.475 0,0 0,0.95 -0.823,0.475' fill='%236EE7B7' fill-opacity='.09'/%3E%3Ccircle r='.26' fill='%23d9fff0'/%3E%3Cg stroke='%236EE7B7' stroke-width='.1' fill='none' stroke-linejoin='round'%3E%3Cline x1='0' y1='0' x2='-0.823' y2='-0.475'/%3E%3Cline x1='0' y1='0' x2='0.823' y2='-0.475'/%3E%3Cline x1='0' y1='0' x2='0' y2='0.95'/%3E%3Cpolygon points='0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,6 +48,8 @@ input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;pa
 @media(max-width:640px){.row{grid-template-columns:1fr}}
 .check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;color:var(--muted)}
 .check input{margin-top:3px}
+.check label{display:inline;font-weight:400;font-size:inherit;margin:0;color:inherit}
+.check + .check{margin-top:10px}
 .progress{height:8px;background:var(--mist);border-radius:6px;overflow:hidden;margin:6px 0 26px}
 .progress>div{height:100%;background:var(--deep);width:0;transition:width .25s}
 .qmeta{color:var(--deep);font-weight:600;font-size:14px;letter-spacing:.02em}
@@ -105,7 +108,7 @@ footer span{letter-spacing:.18em;color:var(--jade)}
 .printhead{display:none}
 
 /* ---- Incindra website look (dark) ---- */
-:root{--bg:#08120F;--bg2:#0C1A16;--panel:#0F1F1A;--card:#13241F;--edge:#1F3A31;--jade:#6EE7B7;--deep:#0F7A5A;--text:#EAF2EE;--soft:#B9CCC5;--muted:#8FA59D}
+:root{--art:#6EE7B7;--art-orb:#d9fff0;--bg:#08120F;--bg2:#0C1A16;--panel:#0F1F1A;--card:#13241F;--edge:#1F3A31;--jade:#6EE7B7;--deep:#0F7A5A;--text:#EAF2EE;--soft:#B9CCC5;--muted:#8FA59D}
 body{background:var(--bg2);color:var(--text);-webkit-font-smoothing:antialiased}
 nav.top{position:sticky;top:0;z-index:5;background:rgba(8,18,15,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--edge)}
 nav.top .navin{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;gap:16px}
@@ -163,20 +166,72 @@ fieldset{border:1px solid var(--edge);background:var(--panel)}
 .err{color:#FCA5A5}
 footer{background:var(--bg);border-top:1px solid var(--edge);color:var(--muted);padding:34px 24px}
 footer svg{display:block;margin:0 auto 14px;height:74px;width:auto}
+/* ---- Fit Check v14 pieces ---- */
+.td-kicker{color:var(--jade);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px}
+.td-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 16px}
+.td-step{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:18px}
+.td-step.last{background:#16352B;border-color:#2C6B55}
+.td-step .n{width:40px;height:40px;border-radius:50%;border:2px solid var(--jade);color:var(--jade);display:grid;place-items:center;font-weight:700;font-size:17px;margin-bottom:14px}
+.td-step.done .n{background:var(--jade);color:var(--bg)}
+.td-step h3{margin:0 0 8px;font-size:18px;color:var(--text)}
+.td-step p{margin:0;font-size:15px;color:var(--soft);line-height:1.45;text-wrap:balance}
+.td-limit{background:#16352B;border:1px solid #2C6B55;border-radius:10px;padding:14px 18px;margin:0 0 18px;color:var(--soft)}
+.td-limit b{color:var(--text)}
+.td-score{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px;margin:12px 0 4px;padding:0;list-style:none;font-size:14px;color:var(--soft)}
+.td-score b{color:var(--jade);margin-right:6px}
+@media(max-width:820px){.td-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.td-steps,.td-score{grid-template-columns:1fr}}
+@media print{.td-step,.td-limit{background:#fff!important;border:1px solid #CFE9DF!important}.td-step h3{color:#0B1512!important}.td-step p,.td-limit,.td-score{color:#0B1512!important}}
+.scale.scale10{grid-template-columns:repeat(10,1fr)}
+.ghead{color:var(--jade);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:18px 0 8px}
+.opt.multi b{border-radius:6px}
+.td-ex{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.td-ex th,.td-ex td{border-bottom:1px solid var(--edge);padding:8px 10px;text-align:left;vertical-align:top;color:var(--soft)}.td-ex th{color:var(--jade);font-weight:600}.td-ex td:first-child{color:var(--text)}.td-ex td span,.td-ex td i{display:block;font-size:12px;color:var(--muted);font-style:normal}.td-ex td:last-child{color:var(--text);font-weight:600;white-space:nowrap}.scroll{overflow-x:auto}
+@media print{.td-ex th,.td-ex td{color:#0B1512!important;border-color:#CFE9DF!important}}
+.alist{margin:12px 0}.arow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:6px 18px;padding:10px 0;border-bottom:1px solid var(--edge);font-size:14px;margin:0}p.arow{display:block}.aq{color:var(--soft)}.aa{color:var(--text);font-weight:600}@media(max-width:640px){.arow{grid-template-columns:1fr}}@media print{.aq,.aa,.arow{color:#0B1512!important;border-color:#CFE9DF!important}}
+/* ---- Day mode (the button in the top bar; night is the default) ---- */
+.navend{display:flex;align-items:center;gap:14px}
+.theme-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--edge);border-radius:10px;background:transparent;color:var(--text);cursor:pointer}
+.theme-toggle:hover{border-color:var(--jade)}
+.theme-toggle:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+.theme-toggle svg,nav.top .navin .theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .i-moon,nav.top .navin .theme-toggle .i-moon,[data-theme="day"] .theme-toggle .i-sun,[data-theme="day"] nav.top .navin .theme-toggle .i-sun{display:none}
+[data-theme="day"] .theme-toggle .i-moon,[data-theme="day"] nav.top .navin .theme-toggle .i-moon{display:block}
+[data-theme="day"]{--bg:#F5FAF7;--bg2:#EEF5F1;--panel:#FFFFFF;--card:#EAF3EE;--edge:#CFE3D9;--jade:#047857;--deep:#047857;--text:#0C1F18;--soft:#33463E;--muted:#4F6259;--glow:4,120,87;--bg-rgb:245,250,247;--art:#047857;--art-orb:#A7F3D0;color-scheme:light}
+[data-theme="day"] .hero,[data-theme="day"] .score,[data-theme="day"] .say{color:var(--text)}
+[data-theme="day"] nav.top{background:rgba(245,250,247,.92)}
+[data-theme="day"] .heroart::after{background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 34%,rgba(245,250,247,.55) 48%,rgba(245,250,247,0) 64%)}
+@media (max-width:900px){[data-theme="day"] .heroart::after{background:linear-gradient(180deg,rgba(245,250,247,.75),var(--bg) 65%)}}
+[data-theme="day"] .btn:not(.ghost){color:#fff}
+[data-theme="day"] .btn.ghost,[data-theme="day"] .opt:hover{border-color:#9DBDB0}
+[data-theme="day"] .opt.sel{background:#DDF0E6}
+[data-theme="day"] .say .clear{color:var(--soft)}
+[data-theme="day"] .cta{background:linear-gradient(180deg,#E6F4EC,var(--panel));box-shadow:0 0 40px rgba(4,120,87,.08)}
+[data-theme="day"] input:focus,[data-theme="day"] select:focus,[data-theme="day"] textarea:focus{box-shadow:0 0 0 3px rgba(4,120,87,.15)}
+[data-theme="day"] .err{color:#B42318}
+[data-theme="day"] .sendrow{border-top-color:var(--edge)}
+[data-theme="day"] [style*="#9FB3AC"]{color:var(--muted)!important}
+[data-theme="day"] [style*="#CFE9DF"]{color:var(--soft)!important}
+[data-theme="day"] [fill="#6EE7B7"]{fill:#047857}
+[data-theme="day"] [stroke="#6EE7B7"]{stroke:#047857}
+[data-theme="day"] [stop-color="#6EE7B7"]{stop-color:#047857}
+[data-theme="day"] [stop-color="#d9fff0"]{stop-color:#A7F3D0}
+[data-theme="day"] [fill="#EAF2EE"]{fill:var(--text)}
+[data-theme="day"] .td-step.last,[data-theme="day"] .td-limit{background:#E6F4EC;border-color:#A7D9C2}
+@media print{.theme-toggle{display:none}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap navin"><a href="../index.html" aria-label="Incindra home"><svg xmlns="http://www.w3.org/2000/svg" height="40" role="img" aria-label="Incindra" viewBox="30 30 1060 290"><defs>
-<radialGradient id="nOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9fff0"/><stop offset="1" stop-color="#6EE7B7"/></radialGradient>
-<radialGradient id="nHalo"><stop offset="0" stop-color="#6EE7B7" stop-opacity=".75"/><stop offset="1" stop-color="#6EE7B7" stop-opacity="0"/></radialGradient>
+<radialGradient id="nOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" style="stop-color:var(--art-orb)"/><stop offset="1" style="stop-color:var(--art)"/></radialGradient>
+<radialGradient id="nHalo"><stop offset="0" stop-opacity=".75" style="stop-color:var(--art)"/><stop offset="1" stop-opacity="0" style="stop-color:var(--art)"/></radialGradient>
 <symbol id="nCube" viewBox="-1 -1 2 2" overflow="visible">
-<polygon points="0,-0.95 0.823,-0.475 0,0 -0.823,-0.475" fill="#6EE7B7" fill-opacity=".30"/>
-<polygon points="0.823,-0.475 0.823,0.475 0,0.95 0,0" fill="#6EE7B7" fill-opacity=".17"/>
-<polygon points="-0.823,-0.475 0,0 0,0.95 -0.823,0.475" fill="#6EE7B7" fill-opacity=".09"/>
+<polygon points="0,-0.95 0.823,-0.475 0,0 -0.823,-0.475" fill-opacity=".30" style="fill:var(--art)"/>
+<polygon points="0.823,-0.475 0.823,0.475 0,0.95 0,0" fill-opacity=".17" style="fill:var(--art)"/>
+<polygon points="-0.823,-0.475 0,0 0,0.95 -0.823,0.475" fill-opacity=".09" style="fill:var(--art)"/>
 <circle r=".62" fill="url(#nHalo)"/>
-<g stroke="#6EE7B7" stroke-opacity=".3" stroke-width=".04"><line x1="0" y1="0" x2="0" y2="-0.95"/><line x1="0" y1="0" x2="0.823" y2="0.475"/><line x1="0" y1="0" x2="-0.823" y2="0.475"/></g>
+<g stroke-opacity=".3" stroke-width=".04" style="stroke:var(--art)"><line x1="0" y1="0" x2="0" y2="-0.95"/><line x1="0" y1="0" x2="0.823" y2="0.475"/><line x1="0" y1="0" x2="-0.823" y2="0.475"/></g>
 <circle r=".24" fill="url(#nOrb)"/>
-<g stroke="#6EE7B7" stroke-width=".07" fill="none" stroke-linejoin="round"><line x1="0" y1="0" x2="-0.823" y2="-0.475"/><line x1="0" y1="0" x2="0.823" y2="-0.475"/><line x1="0" y1="0" x2="0" y2="0.95"/><polygon points="0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475"/></g>
+<g stroke-width=".07" fill="none" stroke-linejoin="round" style="stroke:var(--art)"><line x1="0" y1="0" x2="-0.823" y2="-0.475"/><line x1="0" y1="0" x2="0.823" y2="-0.475"/><line x1="0" y1="0" x2="0" y2="0.95"/><polygon points="0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475"/></g>
 <line x1="-0.5" y1="-0.4" x2="-0.12" y2="-0.62" stroke="#ffffff" stroke-opacity=".45" stroke-width=".04"/>
 </symbol></defs><svg x="40" y="40" width="270" height="270" viewBox="0 0 100 100" overflow="visible">
 <g stroke="#6EE7B7" stroke-width="0.9" fill="none" stroke-linejoin="round" opacity=".85">
@@ -185,13 +240,19 @@ footer svg{display:block;margin:0 auto 14px;height:74px;width:auto}
 <use href="#nCube" x="40.5" y="0.5" width="19" height="19"/><use href="#nCube" x="75.1" y="20.5" width="19" height="19"/>
 <use href="#nCube" x="75.1" y="60.5" width="19" height="19"/><use href="#nCube" x="40.5" y="80.5" width="19" height="19"/>
 <use href="#nCube" x="5.9" y="60.5" width="19" height="19"/><use href="#nCube" x="5.9" y="20.5" width="19" height="19"/>
-<use href="#nCube" x="36" y="36" width="28" height="28"/></svg><path fill="#EAF2EE" d="M398.6865234375 111.767578125H373.916015625V250.0H398.6865234375ZM447.5263671875 189.2333984375C447.5263671875 174.2041015625 456.8037109375 165.4833984375 469.69921875 165.4833984375C482.31640625 165.4833984375 489.923828125 173.8330078125 489.923828125 187.7490234375V250.0H514.044921875V184.0380859375C514.044921875 159.08203125 499.943359375 144.98046875 478.60546875 144.98046875C463.390625 144.98046875 452.62890625 152.40234375 446.505859375 166.9677734375L446.2275390625 146.279296875H423.4052734375V250.0H447.5263671875ZM582.6455078125 252.1337890625C605.931640625 252.1337890625 623.1875 239.5166015625 627.640625 218.828125L605.0966796875 214.0966796875C602.591796875 225.322265625 594.7060546875 232.55859375 582.8310546875 232.55859375C566.0390625 232.55859375 557.689453125 217.8076171875 557.689453125 198.603515625C557.689453125 179.2138671875 566.0390625 164.5556640625 582.8310546875 164.5556640625C594.5205078125 164.5556640625 602.220703125 171.513671875 604.818359375 182.275390625L627.3623046875 177.5439453125C622.9091796875 157.3193359375 605.74609375 144.98046875 582.6455078125 144.98046875C552.4013671875 144.98046875 533.1044921875 166.4111328125 533.1044921875 198.6962890625C533.1044921875 230.6103515625 552.4013671875 252.1337890625 582.6455078125 252.1337890625ZM646.3291015625 250.0H670.4501953125V146.279296875H646.3291015625ZM718.1767578125 189.2333984375C718.1767578125 174.2041015625 727.4541015625 165.4833984375 740.349609375 165.4833984375C752.966796875 165.4833984375 760.57421875 173.8330078125 760.57421875 187.7490234375V250.0H784.6953125V184.0380859375C784.6953125 159.08203125 770.59375 144.98046875 749.255859375 144.98046875C734.041015625 144.98046875 723.279296875 152.40234375 717.15625 166.9677734375L716.8779296875 146.279296875H694.0556640625V250.0H718.1767578125ZM846.5234375 251.85546875C864.4287109375 251.85546875 872.4072265625 241.09375 876.2109375 233.5791015625H877.6953125V250.0H901.3525390625V111.767578125H877.2314453125V163.4423828125H876.2109375C872.5 156.11328125 864.892578125 144.98046875 846.4306640625 144.98046875C822.4951171875 144.98046875 803.7548828125 163.8134765625 803.7548828125 198.3251953125C803.7548828125 232.373046875 821.9384765625 251.85546875 846.5234375 251.85546875ZM853.1103515625 232.001953125C836.9677734375 232.001953125 828.4326171875 217.71484375 828.4326171875 198.232421875C828.4326171875 178.935546875 836.7822265625 164.833984375 853.1103515625 164.833984375C868.974609375 164.833984375 877.6953125 178.0078125 877.6953125 198.232421875C877.6953125 218.45703125 868.7890625 232.001953125 853.1103515625 232.001953125ZM924.865234375 250.0H948.986328125V188.955078125C948.986328125 175.78125 958.9130859375 166.50390625 972.365234375 166.50390625C976.6328125 166.50390625 981.7353515625 167.1533203125 983.7763671875 167.7099609375V145.537109375C981.45703125 145.166015625 977.6533203125 144.8876953125 974.962890625 144.8876953125C963.087890625 144.8876953125 953.068359375 151.66015625 949.357421875 163.6279296875H948.244140625V146.279296875H924.865234375ZM1027.2353515625 252.1337890625C1043.3779296875 252.1337890625 1053.2119140625 244.619140625 1057.7578125 235.712890625H1058.685546875V250.0H1081.7861328125V180.6982421875C1081.7861328125 153.0517578125 1058.9638671875 144.98046875 1039.4814453125 144.98046875C1018.7001953125 144.98046875 1001.6298828125 153.7939453125 995.5068359375 172.0703125L1017.865234375 176.6162109375C1020.3701171875 169.7509765625 1027.513671875 163.53515625 1039.57421875 163.53515625C1051.3564453125 163.53515625 1057.6650390625 169.47265625 1057.6650390625 179.5849609375V180.048828125C1057.6650390625 187.1923828125 1050.0576171875 187.470703125 1032.0595703125 189.4189453125C1012.0205078125 191.552734375 992.5380859375 197.490234375 992.5380859375 220.869140625C992.5380859375 241.279296875 1007.474609375 252.1337890625 1027.2353515625 252.1337890625ZM1033.451171875 234.228515625C1023.24609375 234.228515625 1015.9169921875 229.58984375 1015.9169921875 220.5908203125C1015.9169921875 211.1279296875 1024.0810546875 207.138671875 1034.935546875 205.654296875C1041.1513671875 204.8193359375 1054.603515625 203.1494140625 1057.8505859375 200.5517578125V212.7978515625C1057.8505859375 224.3017578125 1048.294921875 234.228515625 1033.451171875 234.228515625Z"/><use href="#nCube" x="636.5" y="76.6" width="43.7" height="43.7"/></svg></a><span class="cat">Medical-Legal Analytics</span></div></nav>
+<use href="#nCube" x="36" y="36" width="28" height="28"/></svg><path fill="#EAF2EE" d="M398.6865234375 111.767578125H373.916015625V250.0H398.6865234375ZM447.5263671875 189.2333984375C447.5263671875 174.2041015625 456.8037109375 165.4833984375 469.69921875 165.4833984375C482.31640625 165.4833984375 489.923828125 173.8330078125 489.923828125 187.7490234375V250.0H514.044921875V184.0380859375C514.044921875 159.08203125 499.943359375 144.98046875 478.60546875 144.98046875C463.390625 144.98046875 452.62890625 152.40234375 446.505859375 166.9677734375L446.2275390625 146.279296875H423.4052734375V250.0H447.5263671875ZM582.6455078125 252.1337890625C605.931640625 252.1337890625 623.1875 239.5166015625 627.640625 218.828125L605.0966796875 214.0966796875C602.591796875 225.322265625 594.7060546875 232.55859375 582.8310546875 232.55859375C566.0390625 232.55859375 557.689453125 217.8076171875 557.689453125 198.603515625C557.689453125 179.2138671875 566.0390625 164.5556640625 582.8310546875 164.5556640625C594.5205078125 164.5556640625 602.220703125 171.513671875 604.818359375 182.275390625L627.3623046875 177.5439453125C622.9091796875 157.3193359375 605.74609375 144.98046875 582.6455078125 144.98046875C552.4013671875 144.98046875 533.1044921875 166.4111328125 533.1044921875 198.6962890625C533.1044921875 230.6103515625 552.4013671875 252.1337890625 582.6455078125 252.1337890625ZM646.3291015625 250.0H670.4501953125V146.279296875H646.3291015625ZM718.1767578125 189.2333984375C718.1767578125 174.2041015625 727.4541015625 165.4833984375 740.349609375 165.4833984375C752.966796875 165.4833984375 760.57421875 173.8330078125 760.57421875 187.7490234375V250.0H784.6953125V184.0380859375C784.6953125 159.08203125 770.59375 144.98046875 749.255859375 144.98046875C734.041015625 144.98046875 723.279296875 152.40234375 717.15625 166.9677734375L716.8779296875 146.279296875H694.0556640625V250.0H718.1767578125ZM846.5234375 251.85546875C864.4287109375 251.85546875 872.4072265625 241.09375 876.2109375 233.5791015625H877.6953125V250.0H901.3525390625V111.767578125H877.2314453125V163.4423828125H876.2109375C872.5 156.11328125 864.892578125 144.98046875 846.4306640625 144.98046875C822.4951171875 144.98046875 803.7548828125 163.8134765625 803.7548828125 198.3251953125C803.7548828125 232.373046875 821.9384765625 251.85546875 846.5234375 251.85546875ZM853.1103515625 232.001953125C836.9677734375 232.001953125 828.4326171875 217.71484375 828.4326171875 198.232421875C828.4326171875 178.935546875 836.7822265625 164.833984375 853.1103515625 164.833984375C868.974609375 164.833984375 877.6953125 178.0078125 877.6953125 198.232421875C877.6953125 218.45703125 868.7890625 232.001953125 853.1103515625 232.001953125ZM924.865234375 250.0H948.986328125V188.955078125C948.986328125 175.78125 958.9130859375 166.50390625 972.365234375 166.50390625C976.6328125 166.50390625 981.7353515625 167.1533203125 983.7763671875 167.7099609375V145.537109375C981.45703125 145.166015625 977.6533203125 144.8876953125 974.962890625 144.8876953125C963.087890625 144.8876953125 953.068359375 151.66015625 949.357421875 163.6279296875H948.244140625V146.279296875H924.865234375ZM1027.2353515625 252.1337890625C1043.3779296875 252.1337890625 1053.2119140625 244.619140625 1057.7578125 235.712890625H1058.685546875V250.0H1081.7861328125V180.6982421875C1081.7861328125 153.0517578125 1058.9638671875 144.98046875 1039.4814453125 144.98046875C1018.7001953125 144.98046875 1001.6298828125 153.7939453125 995.5068359375 172.0703125L1017.865234375 176.6162109375C1020.3701171875 169.7509765625 1027.513671875 163.53515625 1039.57421875 163.53515625C1051.3564453125 163.53515625 1057.6650390625 169.47265625 1057.6650390625 179.5849609375V180.048828125C1057.6650390625 187.1923828125 1050.0576171875 187.470703125 1032.0595703125 189.4189453125C1012.0205078125 191.552734375 992.5380859375 197.490234375 992.5380859375 220.869140625C992.5380859375 241.279296875 1007.474609375 252.1337890625 1027.2353515625 252.1337890625ZM1033.451171875 234.228515625C1023.24609375 234.228515625 1015.9169921875 229.58984375 1015.9169921875 220.5908203125C1015.9169921875 211.1279296875 1024.0810546875 207.138671875 1034.935546875 205.654296875C1041.1513671875 204.8193359375 1054.603515625 203.1494140625 1057.8505859375 200.5517578125V212.7978515625C1057.8505859375 224.3017578125 1048.294921875 234.228515625 1033.451171875 234.228515625Z"/><use href="#nCube" x="636.5" y="76.6" width="43.7" height="43.7"/></svg></a><div class="navend"><span class="cat">Medical-Legal Analytics</span><button class="theme-toggle" type="button" aria-pressed="false" aria-label="Day mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button></div></div></nav>
+<script>/* Day mode: the same choice as the rest of the site, kept in this browser only. Night is the default. */
+(function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),m=document.querySelector('meta[name="theme-color"]');
+function show(day){if(day)r.setAttribute('data-theme','day');else r.removeAttribute('data-theme');b.setAttribute('aria-pressed',String(day));m.content=day?'#F5FAF7':'#08120F';}
+show(r.getAttribute('data-theme')==='day');
+b.addEventListener('click',function(){var day=r.getAttribute('data-theme')!=='day';show(day);try{localStorage.setItem('theme',day?'day':'night');}catch(e){}document.dispatchEvent(new Event('themechange'));});})();
+</script>
 <header class="hero">
   <div class="wrap herogrid"><div class="herotext">
     <p class="eyebrow">Fit Check</p>
     <h1>Are you positioned for the AI challenges of today and tomorrow?</h1>
-    <p class="lede">An eight-minute check of where your practice stands.</p>
-    <p class="body">The opposing side may already use AI to read the medical records. Thirty short questions show where you stand, and whether Incindra fits your cases.</p>
+    <p class="lede">A five-minute check of where your practice stands.</p>
+    <p class="body">The opposing side may already use AI to read the medical records. Fourteen short questions show where you stand, and whether Incindra fits your cases.</p>
     <div class="trio"><span><svg class="cube" viewBox="-1 -1 2 2" aria-hidden="true"><use href="#nCube" x="-1" y="-1" width="2" height="2"/></svg>Impartial.</span><span><svg class="cube" viewBox="-1 -1 2 2" aria-hidden="true"><use href="#nCube" x="-1" y="-1" width="2" height="2"/></svg>Objective.</span><span><svg class="cube" viewBox="-1 -1 2 2" aria-hidden="true"><use href="#nCube" x="-1" y="-1" width="2" height="2"/></svg>Cited.</span></div>
     <button class="btn" id="start">Is Incindra a good fit for you?</button>
     <span class="btnsub">No client or medical details asked · you see your fit score at the end</span>
@@ -212,7 +273,8 @@ footer svg{display:block;margin:0 auto 14px;height:74px;width:auto}
         <div><label for="state">State</label><input id="state" type="text" autocomplete="address-level1"></div>
         <div><label for="phone">Phone (optional)</label><input id="phone" type="tel" autocomplete="tel"></div>
       </div>
-      <div class="check"><input type="checkbox" id="consent" required><span>I agree that my answers and results are sent to Incindra, and that Incindra may email me my results and occasional updates. I can unsubscribe at any time.</span></div>
+      <div class="check"><input type="checkbox" id="consent" required><label for="consent">I understand that my contact details, answers and results are sent to Incindra so it can follow up with me about the Fit Check.</label></div>
+      <div class="check"><input type="checkbox" id="updates"><label for="updates">Incindra may email me occasional updates. I can unsubscribe at any time.</label></div>
       <div class="nav"><span></span><button class="btn" type="submit">Begin the questions</button></div>
     </form>
   </section>
@@ -227,7 +289,7 @@ footer svg{display:block;margin:0 auto 14px;height:74px;width:auto}
 
   <section class="panel" id="p-result">
     <div class="printhead"><svg xmlns="http://www.w3.org/2000/svg" height="44" role="img" aria-label="Incindra" viewBox="30 30 1060 290"><defs>
-<radialGradient id="pOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9fff0"/><stop offset="1" stop-color="#0B7A55"/></radialGradient>
+<radialGradient id="pOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" style="stop-color:var(--art-orb)"/><stop offset="1" stop-color="#0B7A55"/></radialGradient>
 <radialGradient id="pHalo"><stop offset="0" stop-color="#0B7A55" stop-opacity=".75"/><stop offset="1" stop-color="#0B7A55" stop-opacity="0"/></radialGradient>
 <symbol id="pCube" viewBox="-1 -1 2 2" overflow="visible">
 <polygon points="0,-0.95 0.823,-0.475 0,0 -0.823,-0.475" fill="#0B7A55" fill-opacity=".30"/>
@@ -254,19 +316,18 @@ footer svg{display:block;margin:0 auto 14px;height:74px;width:auto}
     <div class="how" id="how" hidden></div>
     <div class="speaks">
       <h2>Incindra on what concerns you most</h2>
-      <p class="note">Your two highest-scoring concerns first. The rest follow.</p>
+      <p class="note">What matters most from your answers first. The rest follow.</p>
       <div id="top"></div>
       <details><summary>Incindra on every question</summary><div id="rest"></div></details>
-      <h2 style="margin-top:30px">Incindra on how you work today</h2>
-      <div id="today"></div>
     </div>
 
     <div class="cta" id="cta"></div>
 
     <details id="answersbox">
       <summary>Your answers</summary>
-      <p class="note">If they didn't reach us, copy them into an email to info@incindra.net.</p>
-      <textarea class="copybox" id="copybox" readonly></textarea>
+      <p class="note">A copy of your answers for your own records.</p>
+      <div id="answerslist" class="alist"></div>
+      <textarea class="copybox" id="copybox" readonly hidden></textarea>
       <button class="btn ghost" id="copy">Copy my answers</button> <span class="note" id="copied"></span>
     </details>
     <p class="note" id="sendstate"></p>
@@ -274,16 +335,16 @@ footer svg{display:block;margin:0 auto 14px;height:74px;width:auto}
 </main>
 
 <footer><svg xmlns="http://www.w3.org/2000/svg" height="74" role="img" aria-label="Incindra" viewBox="0 0 1300 420"><defs>
-<radialGradient id="fOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9fff0"/><stop offset="1" stop-color="#6EE7B7"/></radialGradient>
-<radialGradient id="fHalo"><stop offset="0" stop-color="#6EE7B7" stop-opacity=".75"/><stop offset="1" stop-color="#6EE7B7" stop-opacity="0"/></radialGradient>
+<radialGradient id="fOrb" cx=".36" cy=".34" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" style="stop-color:var(--art-orb)"/><stop offset="1" style="stop-color:var(--art)"/></radialGradient>
+<radialGradient id="fHalo"><stop offset="0" stop-opacity=".75" style="stop-color:var(--art)"/><stop offset="1" stop-opacity="0" style="stop-color:var(--art)"/></radialGradient>
 <symbol id="fCube" viewBox="-1 -1 2 2" overflow="visible">
-<polygon points="0,-0.95 0.823,-0.475 0,0 -0.823,-0.475" fill="#6EE7B7" fill-opacity=".30"/>
-<polygon points="0.823,-0.475 0.823,0.475 0,0.95 0,0" fill="#6EE7B7" fill-opacity=".17"/>
-<polygon points="-0.823,-0.475 0,0 0,0.95 -0.823,0.475" fill="#6EE7B7" fill-opacity=".09"/>
+<polygon points="0,-0.95 0.823,-0.475 0,0 -0.823,-0.475" fill-opacity=".30" style="fill:var(--art)"/>
+<polygon points="0.823,-0.475 0.823,0.475 0,0.95 0,0" fill-opacity=".17" style="fill:var(--art)"/>
+<polygon points="-0.823,-0.475 0,0 0,0.95 -0.823,0.475" fill-opacity=".09" style="fill:var(--art)"/>
 <circle r=".62" fill="url(#fHalo)"/>
-<g stroke="#6EE7B7" stroke-opacity=".3" stroke-width=".04"><line x1="0" y1="0" x2="0" y2="-0.95"/><line x1="0" y1="0" x2="0.823" y2="0.475"/><line x1="0" y1="0" x2="-0.823" y2="0.475"/></g>
+<g stroke-opacity=".3" stroke-width=".04" style="stroke:var(--art)"><line x1="0" y1="0" x2="0" y2="-0.95"/><line x1="0" y1="0" x2="0.823" y2="0.475"/><line x1="0" y1="0" x2="-0.823" y2="0.475"/></g>
 <circle r=".24" fill="url(#fOrb)"/>
-<g stroke="#6EE7B7" stroke-width=".07" fill="none" stroke-linejoin="round"><line x1="0" y1="0" x2="-0.823" y2="-0.475"/><line x1="0" y1="0" x2="0.823" y2="-0.475"/><line x1="0" y1="0" x2="0" y2="0.95"/><polygon points="0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475"/></g>
+<g stroke-width=".07" fill="none" stroke-linejoin="round" style="stroke:var(--art)"><line x1="0" y1="0" x2="-0.823" y2="-0.475"/><line x1="0" y1="0" x2="0.823" y2="-0.475"/><line x1="0" y1="0" x2="0" y2="0.95"/><polygon points="0,-0.95 0.823,-0.475 0.823,0.475 0,0.95 -0.823,0.475 -0.823,-0.475"/></g>
 <line x1="-0.5" y1="-0.4" x2="-0.12" y2="-0.62" stroke="#ffffff" stroke-opacity=".45" stroke-width=".04"/>
 </symbol></defs><svg x="40" y="40" width="270" height="270" viewBox="0 0 100 100" overflow="visible">
 <g stroke="#6EE7B7" stroke-width="0.9" fill="none" stroke-linejoin="round" opacity=".85">
@@ -298,164 +359,269 @@ footer svg{display:block;margin:0 auto 14px;height:74px;width:auto}
 // ---- Settings for the website (fill these in when the page goes on incindra.net)
 const SETTINGS = {
   SUBMIT_URL: "https://formspree.io/f/xgakvkll",  // Formspree endpoint that receives each result; nothing is sent unless it is a full https:// URL
-  CALENDAR_URL: "",     // 15-minute call booking link
-  VIDEO_URL: "",        // Incindra's narrated walkthrough video
-  STRONG: 0.70, POSSIBLE: 0.40
+  CALENDAR_URL: "",     // 15-minute call booking link; while blank, the button is "Contact us" and goes to the site's Contact page
+  VIDEO_URL: "../about.html#tour",  // the full tour on the About page
+  BANDS: [75, 60, 40]   // Great fit / Good fit / Some potential cut-offs, applied to the rounded % the attorney sees
 };
-const DATA = {"Q": [{"id": "Q1", "sec": "AI and your practice", "text": "On a scale of 0 to 10, how concerned are you about AI being used against your cases?", "opts": ["0 = not at all concerned", "", "", "10 = extremely concerned"], "pts": [0, 1, 2, 3]}, {"id": "Q2", "sec": "AI and your practice", "text": "Has opposing counsel used an AI analysis of the records in one of your cases?", "opts": ["No", "Not that I know of", "I suspect so", "Yes"], "pts": [0, 1, 2, 3]}, {"id": "Q3", "sec": "AI and your practice", "text": "What is your firm doing about AI right now?", "opts": ["Nothing, and no plans", "Planning to look at tools", "Tried tools; not satisfied", "Have tools we are happy with"], "pts": [0, 2, 3, 1]}, {"id": "Q4", "sec": "The record today", "text": "On your last brain-injury case with a large record, how long did the medical-record review take?", "opts": ["Under a day", "A few days", "One to two weeks", "More than two weeks"], "pts": [0, 1, 2, 3]}, {"id": "Q5", "sec": "The record today", "text": "Has something important ever surfaced late, at a deposition or in the opposing side's medical exam, that had been in the records all along?", "opts": ["Never", "Once", "A few times", "It happens regularly"], "pts": [0, 1, 2, 3]}, {"id": "Q6", "sec": "The record today", "text": "Do you use a general AI tool (frontier LLMs) on medical records?", "opts": ["No, and we won't", "No, but we are considering it", "Yes, and we check its output by hand", "Yes, and we rely on it as is"], "pts": [1, 2, 3, 1]}, {"id": "Q7", "sec": "The record today", "text": "How often do you send records to a nurse reviewer or an outside consultant?", "opts": ["Never", "Occasionally", "On most large cases", "On every brain-injury case"], "pts": [0, 1, 2, 3]}, {"id": "Q8", "sec": "Connecting the systems", "text": "On a case with injuries to several body systems (brain, neck, balance, vision, pain, sleep, mood), who connects how the findings relate?", "opts": ["One retained expert covers it all", "Each expert covers their own specialty; we connect it ourselves", "No one does it systematically", "Our cases rarely involve several systems"], "pts": [1, 2, 3, 0]}, {"id": "Q9", "sec": "Connecting the systems", "text": "How many medical experts do you usually retain on a polytrauma brain-injury case?", "opts": ["We rarely retain experts", "One", "Two or three", "Four or more"], "pts": [0, 1, 2, 3]}, {"id": "Q10", "sec": "Connecting the systems", "text": "Has an expert's opinion in one of your cases been challenged because it didn't account for the full record or another body system?", "opts": ["No", "Not sure", "Once", "More than once"], "pts": [0, 1, 2, 3]}, {"id": "Q11", "sec": "What's coming", "text": "If the medical-record work on your current case were challenged tomorrow, could you show how it was made: reproducible, every statement cited to the page, research for and against?", "opts": ["Yes, fully", "Mostly", "Partly", "No"], "pts": [0, 1, 2, 3]}, {"id": "Q12", "sec": "What's coming", "text": "In the last two years, have you turned down or referred out a case because the medicine was outside what you usually handle?", "opts": ["No", "We don't take those cases", "Once", "More than once"], "pts": [0, 1, 2, 3]}], "P": [{"id": "P1", "sec": "About your firm", "text": "How many attorneys are in your firm?", "opts": ["1", "2 to 4", "5 to 10", "11 or more"], "pts": [1, 1, 1, 0.8]}, {"id": "P2", "sec": "About your firm", "text": "About how many brain-injury or polytrauma cases a year have more than 1,000 pages of medical records?", "opts": ["None", "1 to 5", "6 to 20", "More than 20"], "pts": [0, 0.8, 1, 1]}, {"id": "P3", "sec": "About your firm", "text": "Which side do you usually represent?", "opts": ["Plaintiff", "Defense", "Both", "Other"], "pts": [1, 1, 1, 0.6]}], "SCALE": {"Q1": ["0 = not at all concerned", "10 = extremely concerned"]}, "READY": {"id": "R", "text": "On a scale of 0 to 10, how likely are you to run one finished case through Incindra in the next 30 days?", "ends": ["0 = not at all likely", "10 = extremely likely"]}, "RESEARCH": [{"id": "RT", "sec": "What you use today", "kind": "multi", "text": "What do you use for medical-record review today? Choose all that apply.", "opts": ["Nurse reviewer or consultant", "In-house staff", "General AI (frontier LLMs)", "A plaintiff legal AI or claims-review AI platform", "Records-review vendor", "Other"]}, {"id": "RP", "sec": "What you use today", "kind": "text", "text": "If you use a product or vendor, which one? (optional)"}, {"id": "RG", "sec": "What you use today", "kind": "multi", "text": "What does your current method give you? Choose all that apply.", "opts": ["Chronology", "Summary", "Bills and costs", "Each fact cited to its page", "Contradictions flagged", "Causation claims tested", "Prior history surfaced", "Opposing-expert critique", "Deposition outlines"]}, {"id": "RS", "sec": "What you use today", "kind": "scale", "text": "On a scale of 0 to 10, how satisfied are you with your current method?", "ends": ["0 = not at all satisfied", "10 = completely satisfied"]}, {"id": "RX", "sec": "What you use today", "kind": "text", "text": "What's the one thing you'd change about it? (optional)"}, {"id": "RW", "sec": "What you use today", "text": "Who reviewed the records on your last large case?", "opts": ["An attorney", "A paralegal", "A nurse reviewer or consultant", "A vendor or software tool"]}, {"id": "RC", "sec": "Cost and size", "text": "Roughly what did outside record review cost on your last large case?", "opts": ["Nothing", "Under $500", "$500 to $2,000", "Over $2,000"]}, {"id": "RN", "sec": "Cost and size", "text": "How many pages is a typical large case?", "opts": ["Under 1,000", "1,000 to 3,000", "3,000 to 10,000", "Over 10,000"]}, {"id": "RM", "sec": "Cost and size", "text": "How do you prefer to pay for this kind of work?", "opts": ["Per case", "Per page", "Monthly subscription", "Hourly"]}, {"id": "RA", "sec": "Choosing a tool", "text": "Who approves a new tool or service at your firm?", "opts": ["I do", "A partner", "Several partners together", "Someone else"]}, {"id": "RK", "sec": "Choosing a tool", "kind": "multi", "max": 3, "text": "What would a new tool have to prove before you'd switch? Choose up to three.", "opts": ["Every fact cited to the page", "Same results every run", "Security (HIPAA and a Business Associate Agreement)", "Lower cost", "Faster turnaround", "Neutral, usable by either side", "Works with our case-management software"]}, {"id": "RCM", "sec": "Choosing a tool", "text": "Which case-management software do you use?", "opts": ["Filevine", "Litify", "CASEpeer", "Clio", "SmartAdvocate", "Needles", "Other"]}, {"id": "RH", "sec": "Choosing a tool", "text": "Where do you usually hear about new tools?", "opts": ["Colleagues", "Conferences and courses", "Podcasts", "Vendors or online"]}, {"id": "RV", "sec": "A side-by-side test", "text": "Would you run one finished case through Incindra and compare it side by side with what you got before?", "opts": ["Yes", "Maybe, tell me more", "No"]}]};
-const ANS = {"Q1": ["AI on the other side of your case", ["I read every page, every provider and the prior records into one case knowledge graph.", "32 advanced queries test the record: causation claims, the weight of each claim, gaps, contradictions and false logic.", "I flag the weak points in your own case before the opposing side finds them."], "I don’t predict how a court will rule. I show you the record."], "Q2": ["When the opposing side has AI", ["The opposing side may already use AI to read the same medical records.", "What matters is what can be checked: every claim I make is cited to its page and checked against that page.", "Same record, same version, same findings, whoever runs it."], "The other side can use me too, unless you set up an exclusivity retainer with an Incindra medical expert."], "Q3": ["Bringing AI into your firm safely", ["One agreement, including a Business Associate Agreement, is signed before any record is loaded.", "Records stay within my boundaries, on your own control plane (your firm’s private, secure workspace in Incindra’s cloud), and you can delete them at any time.", "Every run is versioned, and each report records where AI was used and which versions ran."], ""], "Q4": ["Reading isn’t the hard part", ["I read the whole record in one run, typically within a few hours, depending on its size.", "The hard part is connecting the facts across providers, years and body systems. That is what I am built for.", "Your team checks cited findings instead of building the connections by hand."], "You still read the pages that matter. I show you which ones."], "Q5": ["Surprises at deposition", ["My red team flags conflicts between providers, like a 7-out-of-10 headache in the ER and “denies headache” at a later intake.", "I surface prior history and alternative explanations from records before the incident.", "I list records the chart refers to that aren’t in your production."], "Some of what I flag will hurt your case. Better you see it first."], "Q6": ["Deterministic, not probabilistic", ["A general AI chatbot is probabilistic: ask the same question twice and the answer can change.", "My connections, flags and 32 advanced queries are deterministic: the same record on the same version gives the same findings.", "Logos Assist, my question-and-answer part, is probabilistic and labeled that way, with each answer tied to its page."], "Keep the tools you like. I add repeatability, citations and the connections."], "Q7": ["Beyond outside review", ["32 advanced queries go where a summary stops: causation claims tested for timing and alternatives, the weight of each claim, a red team, confounders, tests and scales, opposing reports and deposition outlines.", "You pay per source page and per query, for what the case needs: order queries one at a time, or all 32 in a full report.", "A full report is double-checked before it reaches you, and gives you access to Incindra consultants."], "Consultants are independent experts. Their review, opinion and any follow-up are billed by them, not by Incindra."], "Q8": ["Integrated systems analysis", ["One case knowledge graph across providers, prior records and body systems: brain, spine, balance, vision, hearing, pain, sleep, mood and hormones.", "Each connection and causation claim is tested for timing, alternatives and research support, then given a weight.", "A claim resting on one weak piece of evidence gets caught."], "Not everything connects. I show what connects and what doesn’t."], "Q9": ["Your experts and the whole record", ["Some experts cover one system; some cover several. Either way, each works from the same whole-record map.", "Findings beyond an expert’s own range are in front of them, cited, before deposition.", "Each expert sees how the systems they cover connect to the rest of the record."], "I don’t replace your experts. I give them the whole record."], "Q10": ["Opinions that miss the record", ["My red team checks an opinion against the whole record: gaps, omissions, overstatement and analytical gaps.", "Each opinion is set beside the records it does or doesn’t account for, with the weight of its support.", "Courts now apply the expert-evidence rule more strictly. The whole record matters."], "I don’t judge an opinion. You and your expert decide."], "Q11": ["Showing how the work was made", ["Deterministic: the same record on the same version gives the same findings.", "Auditable: every run records the model, ontology and evidence library versions used.", "Every claim cited to the page, with research for and against shown."], "My accuracy hasn’t been measured yet. The fairest test is a case you already know."], "Q12": ["Cases outside your usual medicine", ["I read every body system in a polytrauma record, not just the brain-injury pages.", "I show you the medicine, the gaps and the open questions early, before you decide.", "I help you see which kind of expert to retain."], "I don’t replace the expert, or your judgment on whether to take the case."]};
-const ANS2 = [
-  ["Questions 16–17", "Whatever you use now", ["Nurse reviewers, staff, general AI and legal AI products all read the record. I read it and connect it.", "You don’t have to replace your current method to test me. Run one finished case and compare.", "Every finding is cited to its page, so your team can check me against what you have now."], "I won’t tell you another product is wrong. You make the comparison, on your own case."],
-  ["Question 18", "Past the timeline", ["A timeline and summary are the starting point. I give you both, with an executive summary.", "32 advanced queries go further: causation claims tested, the weight of each claim, provider conflicts, prior history, opposing reports and deposition outlines.", "Each box you didn’t tick is something you can test on a finished case."], "Not every case needs all 32 queries. You order only the ones your case needs."],
-  ["Questions 19–20", "Raising the bar", ["If you’re happy with what you have, the fair test is whether I find something it missed, on a case you already know.", "If you’re not, the one thing you’d change is where the side-by-side starts.", "The same record on the same version gives the same findings, so the comparison is stable."], "I’ll show you what I catch. If I don’t catch more, I’m not the right fit for you."],
-  ["Question 23", "Records of any size", ["Every source page costs the same, however large the record.", "I read the whole record in one run, usually within a few hours, depending on its size.", "When new records arrive, I reprocess the whole record at a reduced page rate, so every connection stays complete."], "Send the complete record the first time. I connect it best when I see everything at once."],
-  ["Question 24", "Pay for what the case needs", ["Every source page is priced the same. Each advanced analysis is priced per query.", "You don’t need a subscription to start.", "If it fits, the Incindra Test Drive runs one case under 600 source pages head to head with your current tool, at no cost."], "Questions you ask Logos Assist are billed per question."],
-  ["Question 26", "What I have to prove", ["Every claim is cited to its page and checked against that page.", "The same record on the same version gives the same findings, and every run records which versions were used.", "One agreement, including a Business Associate Agreement, is signed before any record is loaded. You can delete records at any time."], "My accuracy hasn’t been measured yet."],
-  ["Question 27", "Your case-management software", ["I don’t connect directly to case-management software. You upload the records and download the reports.", "Reports are files you can keep in any system your firm uses.", "Every report carries a version number, so the copy in your file matches the run that produced it."], "Your answer helps us decide whether a direct connection is worth building."]
+const G = (name, opts) => ({g:name, opts});
+const QS = [
+ {id:"Q1", sec:"Your practice", type:"one", text:"Which side do you usually represent?", opts:["Plaintiff","Defense","Both"]},
+ {id:"Q2", sec:"Your practice", type:"one", text:"About how many cases a month need medical-record review?", opts:["1","2–5","6–10","Over 10"]},
+ {id:"Q3", sec:"How review is done now", type:"many", text:"Who or what reviews your records? Choose all that apply.", groups:[
+   G("People",["Attorney or paralegal","Nurse reviewer","Physician or medical expert","Outside review firm"]),
+   G("General AI",["ChatGPT","Claude","Gemini","Microsoft Copilot"]),
+   G("Legal or claims AI",["EvenUp","Supio","Eve","Wisedocs","DigitalOwl"]),
+   G("Case-management software",["Filevine","Litify","CASEpeer","Clio","SmartAdvocate","Needles"]),
+   G("",["Other","I'd rather not say"])], only:["I'd rather not say"]},
+ {id:"Q4", sec:"How review is done now", type:"one", text:"On a typical case where you have the records reviewed, what does the review cost, counting outside fees plus your own staff's time?", opts:["Under $500","$500–1,500","$1,500–5,000","$5,000–10,000","Over $10,000","Don't know"], pts:[0,2,3,3,3,1]},
+ {id:"Q5", sec:"How review is done now", type:"scale", text:"On a scale of 1 to 10, how satisfied are you with your current process?", ends:["1 = not at all satisfied","10 = completely satisfied"]},
+ {id:"Q6", sec:"Problems and errors", type:"many", max:3, text:"What are your biggest problems with your current records-review process? Choose up to three.", groups:[G("",["Too slow","Too costly","Misses things","Too much staff time checking it","Doesn't connect findings across body systems","Hard to defend if challenged","Security or HIPAA worries","No major problems"])], only:["No major problems"]},
+ {id:"Q7", sec:"Problems and errors", type:"one", text:"In the past year, has a review missed something that came up later, at a deposition, in the opposing side's medical exam, or at trial?", opts:["No","Once","More than once","Don't know"], pts:[0,2,3,1]},
+ {id:"Q8", sec:"Problems and errors", type:"one", text:"In the past year, have errors or missed facts in medical-record reviews you've used had financial consequences?", opts:["Yes, lost the case","Yes, reduced the case's value","Yes, added cost or delay","No","Don't know"], pts:[3,3,2,0,1]},
+ {id:"Q9", sec:"Can it be defended?", type:"many", text:"Which of these does your current process give you? Choose all that apply.", groups:[G("",["An audit trail showing how each conclusion was reached","Every statement cited to its page","Medical claims backed by research, with the evidence for and against weighed","None of these","Don't know"])], only:["None of these","Don't know"]},
+ {id:"Q10", sec:"Can it be defended?", type:"one", text:"Does your process give the same answer every time it runs?", opts:["Yes, same answer every time (deterministic)","No, answers can change between runs (probabilistic, as with most AI chat tools)","Don't know","Not applicable: people do the review"], pts:[0,3,2,1]},
+ {id:"Q11", sec:"Can it be defended?", type:"one", text:"If AI-generated analysis had to meet the same reliability standard as expert testimony under Rule 702, would your process hold up?", opts:["Yes","Probably","Probably not","No","Don't know"], pts:[0,1,2,3,2]},
+ {id:"Q12", sec:"Value", type:"one", text:"If Incindra beat your current method on one of your own cases in a side-by-side test, would a full report be worth $900–$1,200?", opts:["Yes","Depends on the case value","No","Not sure"], rpts:[3,2,0,1]},
+ {id:"Q13", sec:"Value", type:"one", text:"If the report found weaknesses in your case that others had missed, and showed how to repair them, would that be worth $1,500?", opts:["Yes","Depends on the case value","No","Not sure"], rpts:[3,2,0,1]},
+ {id:"Q14", sec:"Value", type:"one", text:"Would you be willing to test a current case's report against what Incindra produces?", opts:["Yes","Maybe, tell me more","No"], rpts:[3,2,0]}
 ];
-const CONCERNS = [
-  ["Piece 1: When the other side has AI", ["Q1","Q2","Q3"]],
-  ["Piece 2: Will the record work survive a challenge?", ["Q6","Q11"]],
-  ["Piece 3: It was in the records all along", ["Q4","Q5","Q7"]],
-  ["Piece 4: Who connects the body systems?", ["Q8","Q9"]],
-  ["Piece 5: When an expert stays in one lane", ["Q10"]],
-  ["Piece 6: Taking cases outside your usual medicine", ["Q12"]]
-];
-const ITEMS = [...DATA.Q.map(q=>({...q,kind:DATA.SCALE[q.id]?"scale":"abcd"})), ...DATA.P.map(p=>({...p,kind:"abcd"})),
-               ...DATA.RESEARCH.map(r=>({...r, sec:r.sec||"Your firm's approach", kind:r.kind||"abcd"})),
-               {id:"R", sec:"One last question", text:DATA.READY.text, kind:"scale", ends:DATA.READY.ends}];
-const L = ["A","B","C","D"]; const LL = "ABCDEFGHIJ".split("");
+const Q6_SCORED = ["Too slow","Too costly","Misses things","Too much staff time checking it","Doesn't connect findings across body systems","Hard to defend if challenged"];
+const FIT_QS = ["Q4","Q5","Q6","Q7","Q8","Q9","Q10","Q11"];
+const STATEMENTS = {
+ great:["A great fit","Thank you for completing the Incindra Fit Check. You appear to be a great fit for what Incindra has to offer. Your answers point directly to the problems Incindra was built to solve. We would like to talk with you about running one of your own cases through the Incindra Test Drive."],
+ good:["A good fit","Thank you for completing the Incindra Fit Check. Your answers line up well with what Incindra was built to do. The best way to judge is on one of your own cases: the Incindra Test Drive runs it head to head with your current method, at no cost to you."],
+ some:["Some potential","Thank you for completing the Incindra Fit Check. There may be some potential here. Several of your answers point to gaps Incindra was built to close. The short walkthrough shows how Incindra works, and if you would like to see it on one of your own cases, you are welcome to ask about the Incindra Test Drive. If you disagree with this assessment, please feel free to contact us to discuss."],
+ none:["Not a fit right now","Thank you for completing the Incindra Fit Check. From your answers, your current records-review process appears to be serving you well, and Incindra may not add enough to justify a change right now. If your cases or your needs change, we would welcome hearing from you. If you disagree with this assessment, please feel free to contact us to discuss."]
+};
+// Incindra's answers: [title, bullets]. Some bullets depend on the firm's answers (see sayFor).
+const ANS = {
+ Q1:["Either side",["I'm built for plaintiff and defense alike. The same records give the same output, whoever runs them.","I strengthen or weaken a position based on the facts in the record, not on who engaged me.","Either side of a case can use my analytics, unless one side retains an Incindra medical expert."]],
+ Q2:["Your case volume",["You pay per case, and no subscription is required, so I fit a firm with one large case a month as well as one with twenty.","Even a small case can be worth running. A short record costs only a few hundred dollars."]],
+ Q3:["What you use now",[]],
+ Q4:["What review costs you",["I'm built for records where a missed relationship costs more than the report.","My cost depends on the number of source pages and the analyses you choose, and you see the cost before anything runs.","Every statement links to its source page, which cuts the staff hours spent checking."]],
+ Q5:["Your satisfaction",[]],
+ Q6:["Your biggest problems",[]],
+ Q7:["Facts missed",["I flag contradictions, gaps, and claims resting on one weak piece of evidence before a deposition or the opposing medical exam does.","No system catches everything, and I can only analyze the records I'm given. I flag records that appear to be missing."]],
+ Q8:["The financial consequences",["Finding a weak spot early is cheaper than learning about it from the other side.","I don't tell you what your case is worth or what it depends on. Counsel and your experts decide that."]],
+ Q9:["What your process gives you",["Every report I produce includes all three: each statement cited to its page, research for and against with its weight shown, and every report version kept with a change log, so you can show how each conclusion was reached."]],
+ Q10:["Same answer every time",["The same records give the same output from me, every time. That's what lets you show a court the result can be reproduced.","Answers from my question assistant, Logos, are probabilistic, like any chat tool, and are marked that way."]],
+ Q11:["Rule 702",["I'm built as though that standard already applied: reproducible output, every statement cited, research weighed, and a full change log.","The tool doesn't testify; your expert does. A proposed rule to hold AI output to that standard on its own hasn't been adopted."]],
+ Q12:["A full report",["What a report costs depends on the record's size and the analyses you choose. You see the cost before it runs.","The Test Drive lets you judge the output on your own case before you pay for anything else."]],
+ Q13:["Weaknesses and how to repair them",["I show gaps, contradictions, and claims resting on weak evidence, plus what documentation or testing would fill each gap, so you see a case's strengths and weaknesses early, even before you take it on.","I surface the issues. Counsel and your medical experts decide what to do about them."]],
+ Q14:["Test a current case",["You run one of your cases in your own secure workspace, which comes with the Business Associate Agreement, and compare my output with your current report on a fixed scorecard.","Test Drives are limited each month, and every firm is approved after a conversation first."]]
+};
+const PROBLEM_SAY = {
+ "Misses things":"Misses things: I read the whole record across every system and over time, and I show which findings relate and which don't.",
+ "Doesn't connect findings across body systems":"Doesn't connect body systems: I read the whole record across every system and over time, and I show which findings relate and which don't.",
+ "Too much staff time checking it":"Staff time checking: each statement links to the passage on its source page.",
+ "Hard to defend if challenged":"Hard to defend: each claim shows the research for and against it and how much that research weighs.",
+ "Too slow":"Too slow: a 600-source-page record produces the timeline and summary in under 30 minutes. All analyses on very large records can take a couple of hours.",
+ "Security or HIPAA worries":"Security: your records stay in your own secure workspace, and a Business Associate Agreement (the HIPAA contract that covers patient records) comes with your account.",
+ "Too costly":"Too costly: I cost more than some systems, but I give you far more. You can pick only the analyses you need, or take the full report: a timeline and executive summary with every statement linked to its source page; all 32 advanced analyses; relationships between findings across body systems and over time; contradictions, gaps and claims resting on weak evidence flagged; research for and against each claim, with its weight shown; every report version kept with a change log; two print styles (a legal format with numbered lines, and a designed format with tables and graphs); and follow-up questions through Logos. And I cost far less than a human review of the same record.",
+ "No major problems":"If your current process is working, keep it. A Test Drive simply shows whether I find anything it misses."
+};
+const L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const answers = {}; let idx = 0, info = {};
 const $ = id => document.getElementById(id);
 function show(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===id)); document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});}
 $("start").onclick = () => show("p-info");
 $("info").addEventListener("submit", e => {
   e.preventDefault();
-  info = {name:$("name").value.trim(), email:$("email").value.trim(), firm:$("firm").value.trim(), role:$("role").value, state:$("state").value.trim(), phone:$("phone").value.trim(), consent:$("consent").checked};
+  info = {name:$("name").value.trim(), email:$("email").value.trim(), firm:$("firm").value.trim(), role:$("role").value, state:$("state").value.trim(), phone:$("phone").value.trim(), consent:$("consent").checked, updates:$("updates").checked};
+  sendStart(info);
   idx = 0; renderQ(); show("p-q");
 });
+const flat = q => q.groups ? q.groups.flatMap(g=>g.opts) : q.opts;
+function answered(q){ const a=answers[q.id]; return q.type==="many" ? Array.isArray(a)&&a.length>0 : a!==undefined; }
+function toggleMany(q,o){
+  let a = Array.isArray(answers[q.id]) ? [...answers[q.id]] : [];
+  if (a.includes(o)) a = a.filter(x=>x!==o);
+  else if (q.only && q.only.includes(o)) a = [o];
+  else { a = a.filter(x=>!(q.only||[]).includes(x)); if (q.max && a.length>=q.max) return; a.push(o); }
+  answers[q.id] = a; renderQ();
+}
 function renderQ(){
-  const it = ITEMS[idx];
-  $("qmeta").textContent = `Question ${idx+1} of ${ITEMS.length} · ${it.sec}`;
-  $("bar").style.width = `${(idx)/ITEMS.length*100}%`;
-  $("qtext").textContent = it.text;
+  const q = QS[idx];
+  $("qmeta").textContent = `Question ${idx+1} of ${QS.length} · ${q.sec}`;
+  $("bar").style.width = `${idx/QS.length*100}%`;
+  $("qtext").textContent = q.text;
   const body = $("qbody"); body.innerHTML = "";
-  if (it.kind === "scale"){
-    const ends = it.ends || DATA.SCALE[it.id];
-    const s = document.createElement("div"); s.className = "scale";
-    for (let i=0;i<=10;i++){ const b=document.createElement("button"); b.type="button"; b.textContent=i; b.setAttribute("aria-label",`${i} out of 10`);
-      if (answers[it.id]===i) b.classList.add("sel");
-      b.onclick=()=>{answers[it.id]=i; renderQ();}; s.appendChild(b); }
+  if (q.type === "scale"){
+    const s = document.createElement("div"); s.className = "scale scale10";
+    for (let i=1;i<=10;i++){ const b=document.createElement("button"); b.type="button"; b.textContent=i; b.setAttribute("aria-label",`${i} out of 10`);
+      if (answers[q.id]===i) b.classList.add("sel"); b.setAttribute("aria-pressed",String(answers[q.id]===i)); b.onclick=()=>{answers[q.id]=i; renderQ();}; s.appendChild(b); }
     body.appendChild(s);
-    const e=document.createElement("div"); e.className="ends"; e.innerHTML=`<span>${ends[0]}</span><span>${ends[ends.length-1]}</span>`; body.appendChild(e);
-  } else if (it.kind === "multi"){
-    const cur = answers[it.id] || [];
-    const o = document.createElement("div"); o.className="opts";
-    it.opts.forEach((t,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="opt"+(cur.includes(LL[i])?" sel":"");
-      b.innerHTML=`<b>${LL[i]}</b><span></span>`; b.querySelector("span").textContent=t;
-      b.onclick=()=>{ let a=[...(answers[it.id]||[])]; if(a.includes(LL[i])) a=a.filter(x=>x!==LL[i]); else if(!it.max||a.length<it.max) a.push(LL[i]); a.sort(); answers[it.id]=a.length?a:undefined; renderQ(); };
-      o.appendChild(b); });
-    body.appendChild(o);
-    if (it.max){ const n=document.createElement("p"); n.className="note"; n.textContent=`Choose up to ${it.max}.`; body.appendChild(n); }
-  } else if (it.kind === "text"){
-    if (answers[it.id]===undefined) answers[it.id]="";
-    const ta=document.createElement("textarea"); ta.rows=3; ta.value=answers[it.id]; ta.placeholder="No client names or medical details, please."; ta.oninput=()=>{answers[it.id]=ta.value;}; body.appendChild(ta);
+    const e=document.createElement("div"); e.className="ends"; e.innerHTML=`<span>${q.ends[0]}</span><span>${q.ends[1]}</span>`; body.appendChild(e);
   } else {
-    const o = document.createElement("div"); o.className="opts";
-    it.opts.forEach((t,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="opt"+(answers[it.id]===LL[i]?" sel":"");
-      b.innerHTML=`<b>${LL[i]}</b><span></span>`; b.querySelector("span").textContent=t; b.onclick=()=>{answers[it.id]=LL[i]; renderQ();}; o.appendChild(b); });
-    body.appendChild(o);
+    let n = 0;
+    (q.groups || [G("",q.opts)]).forEach(g=>{
+      if (g.g){ const h=document.createElement("p"); h.className="ghead"; h.textContent=g.g; body.appendChild(h); }
+      const o = document.createElement("div"); o.className="opts";
+      g.opts.forEach(t=>{ const letter=L[n++]; const b=document.createElement("button"); b.type="button";
+        const sel = q.type==="many" ? (answers[q.id]||[]).includes(t) : answers[q.id]===t;
+        b.className="opt"+(sel?" sel":"")+(q.type==="many"?" multi":""); b.setAttribute("aria-pressed",String(sel));
+        b.innerHTML=`<b>${q.type==="many"?(sel?"&#10003;":""):letter}</b><span></span>`; b.querySelector("span").textContent=t;
+        b.onclick = q.type==="many" ? ()=>toggleMany(q,t) : ()=>{answers[q.id]=t; renderQ();};
+        o.appendChild(b); });
+      body.appendChild(o);
+    });
+    if (q.type==="many"){ const h=document.createElement("p"); h.className="note"; h.textContent = q.max ? `Choose up to ${q.max}.` : "Choose all that apply."; body.appendChild(h); }
   }
   $("back").style.visibility = idx===0 ? "hidden":"visible";
-  $("next").disabled = answers[it.id]===undefined;
-  $("next").textContent = idx===ITEMS.length-1 ? "See my fit" : "Next";
+  $("next").disabled = !answered(q);
+  $("next").textContent = idx===QS.length-1 ? "See my fit" : "Next";
 }
 $("back").onclick = () => { if(idx>0){idx--; renderQ();} };
-$("next").onclick = () => { if(idx<ITEMS.length-1){idx++; renderQ();} else results(); };
-
-function pts(q){ const a=answers[q.id]; if(a===undefined) return 0;
-  if (DATA.SCALE[q.id]) return Math.min(10,Math.max(0,a))/10*3;
-  return q.pts[L.indexOf(a)]; }
+$("next").onclick = () => { if(idx<QS.length-1){idx++; renderQ();} else results(); };
+const byId = id => QS.find(q=>q.id===id);
+const pick = (id,key) => { const q=byId(id); return q[key][q.opts.indexOf(answers[id])]; };
+// ---- Scoring: fit points (Q4–Q11, 0–3 each, 24 max); readiness (Q12–14, 9 max, internal only)
+function scoreAll(){
+  const P = {};
+  P.Q4 = pick("Q4","pts");
+  P.Q5 = (10 - answers.Q5) / 9 * 3;
+  P.Q6 = Math.min(3, (answers.Q6||[]).filter(x=>Q6_SCORED.includes(x)).length);
+  P.Q7 = pick("Q7","pts"); P.Q8 = pick("Q8","pts");
+  const q9 = answers.Q9||[];
+  P.Q9 = q9.includes("None of these") ? 3 : q9.includes("Don't know") ? 2 : 3 - q9.length;
+  P.Q10 = pick("Q10","pts"); P.Q11 = pick("Q11","pts");
+  const fitPts = FIT_QS.reduce((s,k)=>s+P[k],0);
+  const pct = Math.round(fitPts/24*100);
+  const ready = Math.round((pick("Q12","rpts")+pick("Q13","rpts")+pick("Q14","rpts"))/9*100);
+  const band = pct>=SETTINGS.BANDS[0]?"great":pct>=SETTINGS.BANDS[1]?"good":pct>=SETTINGS.BANDS[2]?"some":"none";
+  return {P, fitPts, pct, ready, band};
+}
+function flags(){
+  const f=[], q6=answers.Q6||[], q3=answers.Q3||[];
+  if (q6.includes("No major problems") && q6.length>1) f.push("Q6: no major problems ticked with other problems");
+  if (answers.Q7==="No" && /^Yes/.test(answers.Q8||"")) f.push("Q7 nothing missed, but Q8 reports a financial consequence");
+  if (answers.Q5>=8 && q6.filter(x=>Q6_SCORED.includes(x)).length>=3) f.push("Q5 very satisfied, but three problems listed");
+  const people = byId("Q3").groups[0].opts; const peopleOnly = q3.length && q3.every(x=>people.includes(x));
+  if (peopleOnly && /^(Yes,|No,)/.test(answers.Q10||"")) f.push("Q3 people-only review, but Q10 answered as software");
+  return f;
+}
+function sayFor(id){
+  const a = ANS[id]; let bullets = [...a[1]];
+  if (id==="Q3"){
+    const q3 = answers.Q3||[], gs = byId("Q3").groups;
+    const has = i => q3.some(x=>gs[i].opts.includes(x));
+    const pp = "If people review your records: I don't replace your experts. I give them the whole record connected and cited, so they spend their time on judgment instead of searching pages.";
+    const ai = "If you use AI tools: everything I produce from the records, apart from answers from my question assistant, Logos, is deterministic: the same records give the same output. Logos answers are probabilistic, like any chat tool.";
+    const cm = "If you use case-management software: I don't connect to it. You upload the records to me directly.";
+    if (has(0)) bullets.push(pp); if (has(1)||has(2)) bullets.push(ai); if (has(3)) bullets.push(cm);
+    if (!bullets.length) bullets = [pp, ai, cm];
+  }
+  if (id==="Q5") bullets = answers.Q5>=8 ? ["If what you have works, keep it. A Test Drive simply shows whether I find anything it misses."] : ["A Test Drive on one of your own cases shows the difference on a fixed scorecard, not in a sales pitch."];
+  if (id==="Q6"){ const seen=new Set(); (answers.Q6||[]).forEach(p=>{ const t=PROBLEM_SAY[p]; if(t&&!seen.has(t)){seen.add(t); bullets.push(t);} }); }
+  return [a[0], bullets];
+}
+function card(id){
+  const [title,bullets] = sayFor(id); const n = QS.findIndex(q=>q.id===id)+1;
+  const el=document.createElement("div"); el.className="say";
+  el.innerHTML=`<div class="who">Question ${n} · how I handle it</div><h3></h3><ul></ul>`;
+  el.querySelector("h3").textContent=title;
+  bullets.forEach(t=>{const li=document.createElement("li"); li.textContent=t; el.querySelector("ul").appendChild(li);});
+  return el;
+}
 function results(){ try { _results(); } catch(e){ $("sendstate").textContent = "Something went wrong working out your fit. Please refresh and try again."; show("p-result"); console.error(e); } }
 $("howbtn").onclick = () => { const h=$("how"); h.hidden=!h.hidden; $("howbtn").textContent = h.hidden ? "How is this worked out?" : "Hide the working"; };
 function _results(){
-  const P = {}; DATA.Q.forEach(q=>P[q.id]=pts(q));
-  const max = DATA.Q.reduce((s,q)=>s+Math.max(...q.pts),0);
-  const need = Object.values(P).reduce((s,v)=>s+v,0)/max;
-  const factor = DATA.P.reduce((f,p)=>{const a=answers[p.id]; return f*(a?p.pts[L.indexOf(a)]:1);},1);
-  const match = need*factor;
-  const pct = Math.round(match*100);
-  const cscore = CONCERNS.map((c,i)=>({i, name:c[0], qs:c[1], v:c[1].reduce((s,q)=>s+P[q],0)/c[1].length/3 - (i+1)/1e5}));
-  const ranked = [...cscore].sort((a,b)=>b.v-a.v);
-  $("pct").textContent = pct+"%";
-  const answered = DATA.Q.filter(q=>answers[q.id]!==undefined).length;
+  const S = scoreAll();
+  $("pct").textContent = S.pct+"%";
+  const [bandName, bandText] = STATEMENTS[S.band];
+  $("band").textContent = bandName; $("bandtext").textContent = bandText;
+  const names = {Q4:"What review costs",Q5:"Satisfaction",Q6:"Problems with your process",Q7:"Facts missed",Q8:"Financial consequences",Q9:"Audit trail, citations, research",Q10:"Same answer every time",Q11:"Rule 702"};
   $("how").innerHTML = `<h3>How your fit is worked out</h3>
-    <p>Questions 1–12 each score 0 to 3 points: higher means your answer points more strongly to a problem Incindra was built for. Question 1 (0–10) counts as your answer ÷ 10 × 3.</p>
-    <p><b>Need:</b> ${Math.round(need*100)}% of the points available &nbsp;·&nbsp; <b>Firm profile:</b> × ${factor.toFixed(2)} (questions 13–15: firm size, large-record cases, side) &nbsp;·&nbsp; <b>Fit:</b> ${pct}%</p>
-    <p class="note">Questions 16–30 help Incindra understand firms like yours. They don’t change your score.</p>
-    <h3 style="margin-top:14px">Your concerns, highest first</h3>` +
-    ranked.map(c=>`<div class="cbar"><span>${c.name.replace(/^Piece \d+: /,"")}</span><span class="t"><div style="width:${Math.max(0,Math.round(c.v*100))}%"></div></span><span>${Math.max(0,Math.round(c.v*100))}%</span></div>`).join("");
-  let band, text;
-  if (match>=SETTINGS.STRONG){ band="A strong fit"; text="Your answers match what Incindra was built for. The next step is a 15-minute call to choose one of your finished cases for a no-charge trial."; }
-  else if (match>=SETTINGS.POSSIBLE){ band="A possible fit"; text="Some of your answers match what Incindra was built for. Watch the walkthrough, then book a short call if it raises questions."; }
-  else { band="Not a fit right now"; text="From your answers, Incindra isn't the right fit for your cases right now, and we'd rather tell you that than sell you something that doesn't fit."; }
-  $("band").textContent = band; $("bandtext").textContent = text;
-  // Incindra speaks: questions in the top two concerns first
-  const topQs = [...new Set([...ranked[0].qs, ...ranked[1].qs])];
+    <p>Questions 4 to 11 each score 0 to 3 points: the more an answer points to a problem Incindra was built for, the more points it scores. Your fit is your points out of 24.</p>
+    <p><b>Your points:</b> ${S.fitPts.toFixed(1)} of 24 &nbsp;·&nbsp; <b>Fit:</b> ${S.pct}%</p>
+    <p class="note">The other questions help Incindra understand firms like yours. They don't change your score.</p>` +
+    FIT_QS.map(k=>`<div class="cbar"><span>${names[k]}</span><span class="t"><div style="width:${Math.round(S.P[k]/3*100)}%"></div></span><span>${S.P[k].toFixed(1)}</span></div>`).join("");
+  // Incindra speaks: the four highest-scoring answers first, then every other question
+  const ranked = FIT_QS.map((k,i)=>[k,S.P[k],i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
+  let topIds = ranked.slice(0,4).map(r=>r[0]); // the four answers that scored highest
+  topIds.sort((a,b)=>FIT_QS.indexOf(a)-FIT_QS.indexOf(b));
   $("top").innerHTML = ""; $("rest").innerHTML = "";
-  DATA.Q.forEach((q,i)=>{ const a=ANS[q.id]; if(!a) return;
-    const el=document.createElement("div"); el.className="say";
-    el.innerHTML=`<div class="who">Question ${i+1} · how I handle it</div><h3></h3><ul></ul><div class="clear"><b>To be clear: </b><span></span></div>`;
-    el.querySelector("h3").textContent=a[0]; a[1].forEach(t=>{const li=document.createElement("li"); li.textContent=t; el.querySelector("ul").appendChild(li);});
-    el.querySelector(".clear span").textContent=a[2]; if(!a[2]) el.querySelector(".clear").remove();
-    (topQs.includes(q.id)?$("top"):$("rest")).appendChild(el); });
-  $("today").innerHTML = "";
-  ANS2.forEach(a=>{ const el=document.createElement("div"); el.className="say";
-    el.innerHTML=`<div class="who"></div><h3></h3><ul></ul><div class="clear"><b>To be clear: </b><span></span></div>`;
-    el.querySelector(".who").textContent=a[0]+" · how I handle it"; el.querySelector("h3").textContent=a[1];
-    a[2].forEach(t=>{const li=document.createElement("li"); li.textContent=t; el.querySelector("ul").appendChild(li);});
-    el.querySelector(".clear span").textContent=a[3]; if(!a[3]) el.querySelector(".clear").remove(); $("today").appendChild(el); });
+  topIds.forEach(id=>$("top").appendChild(card(id)));
+  QS.forEach(q=>{ if(!topIds.includes(q.id)) $("rest").appendChild(card(q.id)); });
   // call to action
-  const cal = SETTINGS.CALENDAR_URL ? `<a class="btn" href="${SETTINGS.CALENDAR_URL}" target="_blank" rel="noopener">Book a 15-minute call</a>` : `<span class="btn placeholder" title="Mock-up: on the live site this opens your booking calendar">Book a 15-minute call</span>`;
-  const vid = SETTINGS.VIDEO_URL ? `<a class="btn ghost" href="${SETTINGS.VIDEO_URL}" target="_blank" rel="noopener">Watch Incindra's walkthrough</a>` : `<span class="btn ghost placeholder" title="Mock-up: on the live site this plays Incindra's narrated walkthrough">Watch Incindra's walkthrough</span>`;
-  const mock = (!SETTINGS.CALENDAR_URL || !SETTINGS.VIDEO_URL) ? `<p class="note">Mock-up: the call and video buttons go live once the calendar and video links are added.</p>` : "";
-  if (match>=SETTINGS.STRONG) $("cta").innerHTML = `<h2>Run one case head to head, at no cost</h2><p>The Incindra Test Drive: one case under 600 source pages, run through Incindra and your current tool. Both reports are de-identified and scored by an agent on one fixed scorecard. You see both results, no strings attached. Limited to 10 a month.</p><p>${cal} ${vid}</p>${mock}`;
-  else if (match>=SETTINGS.POSSIBLE) $("cta").innerHTML = `<h2>See how it works on a sample case</h2><p>Then, if it fits, run one case head to head with your current tool at no cost: the Incindra Test Drive.</p><p>${vid} ${cal}</p>${mock}`;
+  const cal = SETTINGS.CALENDAR_URL ? `<a class="btn" href="${SETTINGS.CALENDAR_URL}" target="_blank" rel="noopener">Book a 15-minute call</a>` : `<a class="btn" href="../demo.html">Contact us</a>`;
+  const vid = `<a class="btn ghost" href="${SETTINGS.VIDEO_URL}">Tour Incindra</a>`;
+  const mock = "";
+  const testDrive = (buttons) => `<p class="td-kicker">The Incindra Test Drive · limited places</p><h2>One case. Head to head. No&nbsp;cost&nbsp;to&nbsp;you.</h2>
+    <div class="td-steps">
+      <div class="td-step done"><div class="n">&#10003;</div><h3>Fit Check</h3><p>Done. Your results are above, and you can print or save them below.</p></div>
+      <div class="td-step"><div class="n">2</div><h3>One case</h3><p>Run one of your cases through Incindra. Adding your current tool's report on the same records, for a comparison, is optional and at no cost to you.</p></div>
+      <div class="td-step"><div class="n">3</div><h3>Compared</h3><p>If you add your report, every statement in both reports is checked automatically against the records, on one scorecard.</p></div>
+      <div class="td-step last"><div class="n">4</div><h3>Your results</h3><p>You receive the Incindra report and, if you added your report, the comparison results.</p></div>
+    </div>
+    <div class="td-limit"><b>Your records stay yours.</b> Your case runs on your own private control plane. Incindra doesn't see your records without your authorization. We receive your Fit Check results and, automatically, the Test Drive's statistical results: scores and counts, never your records or the reports themselves.</div>
+    <div class="td-limit"><b>The Test Drive report.</b> You can read it, but it can't be edited or downloaded, and its links to the source pages are turned off. Purchasing the report unlocks every feature. A Test Drive report that isn't purchased is kept for 72 hours.</div>
+    <div class="td-limit"><b>Compare and save.</b> Add your current report for a comparison, and you get 10% off the Incindra report if you choose to unlock it.</div>
+    <div class="td-limit"><b>Limited places:</b> Test Drives are limited each month, and each one is pre-authorized by Incindra.</div>
+    <p>${buttons}</p>${mock}
+    <details><summary>See an example of the comparison results</summary>
+      <p class="note" style="margin-top:12px">Example only: the numbers below show the layout and are not results from a real Test Drive.</p>
+      <div class="scroll"><table class="td-ex"><thead><tr><th>Check</th><th>Incindra</th><th>Your report</th><th>Point to</th></tr></thead><tbody>
+      <tr><td>Citation accuracy <span>(higher is better)</span></td><td>96% <i>(48 of 50)</i></td><td>90% <i>(45 of 50)</i></td><td>Incindra</td></tr>
+      <tr><td>Unsupported content <span>(lower is better)</span></td><td>2% <i>(1 of 50)</i></td><td>8% <i>(4 of 50)</i></td><td>Incindra</td></tr>
+      <tr><td>Visits captured</td><td>97% <i>(113 of 116)</i></td><td>99% <i>(115 of 116)</i></td><td>Your report</td></tr>
+      <tr><td>Gaps in care found</td><td>86% <i>(6 of 7)</i></td><td>43% <i>(3 of 7)</i></td><td>Incindra</td></tr>
+      <tr><td>Relationships across body systems found</td><td>82% <i>(9 of 11)</i></td><td>18% <i>(2 of 11)</i></td><td>Incindra</td></tr>
+      <tr><td>Tests not done found</td><td>80% <i>(4 of 5)</i></td><td>80% <i>(4 of 5)</i></td><td>Tie: no point</td></tr>
+      <tr><td>Reference accuracy</td><td>100% <i>(12 of 12)</i></td><td>NA <i>(no references cited)</i></td><td>Not counted</td></tr>
+      </tbody></table></div>
+      <p class="note">Your full results show every check, the points total for each report, and what each report provides that the other doesn't. A check that doesn't apply to a report is marked NA: it doesn't count, but it stays on the results so you can see the difference.</p>
+    </details>
+    <details><summary>What the Test Drive checks</summary>
+      <p class="note" style="margin-top:12px">Both reports are checked against the records in five areas:</p>
+      <ul class="td-score"><li><b>1</b>Accuracy of statements: is what each report says true to the records?</li><li><b>2</b>Published references: are the studies and guidelines it cites real, correct and still trusted?</li><li><b>3</b>What was found: how much of what matters in the records did each report find?</li><li><b>4</b>The whole person: does each report cover every injured body system and the relationships between them?</li><li><b>5</b>Clean timeline: are the visits correctly dated, attributed and complete?</li></ul>
+      <p class="note" style="margin-top:12px">Examples of the checks include:</p>
+      <ul class="td-score"><li><b>&#8226;</b>Citation accuracy: the share of cited statements the cited page supports</li><li><b>&#8226;</b>Unsupported content: the share of statements with content found nowhere in the records</li><li><b>&#8226;</b>Reference accuracy: the share of cited studies that exist, are cited correctly and say what the report says they say</li><li><b>&#8226;</b>Prior history: the share of verified prior injuries and pre-existing conditions found</li><li><b>&#8226;</b>Gaps in care: the share of verified treatment gaps and missing records found</li><li><b>&#8226;</b>Contradictions: the share of verified conflicts between providers or records found</li><li><b>&#8226;</b>Relationships across body systems: the share of verified cross-system relationships found</li><li><b>&#8226;</b>Tests not done: the share of verified tests and imaging ordered but never completed that were found</li></ul>
+      <p class="note">Every check is a percentage, so reports of different lengths compare fairly. These are examples, not a complete list: the checks that make up the Test Drive may be refined over time. You run your current tool on your own account; some vendors' terms limit sharing comparison results, so check yours first.</p>
+    </details>`;
+  if (S.band==="great" || S.band==="good") $("cta").innerHTML = testDrive(`${cal} ${vid}`);
+  else if (S.band==="some") $("cta").innerHTML = testDrive(`${vid} ${cal}`);
   else $("cta").innerHTML = `<h2>Thank you for your time</h2><p>If you know a firm that handles brain-injury or polytrauma cases with large records, we'd be grateful for an introduction.</p><div class="ref"><label for="refname">Who else handles these cases? (optional)</label><input id="refname" type="text" placeholder="Name and firm"><input id="refemail" type="email" placeholder="Their email, if you'd like to share it"></div>`;
-  // record
-  const record = {submitted:new Date().toISOString(), ...info, answers:{...answers}, match_pct:pct, band, lead_concern:ranked[0].name, second_concern:ranked[1].name, ready_0_10:answers.R, research:{current_methods:answers.RT, current_product:answers.RP, current_gives:answers.RG, satisfaction_0_10:answers.RS, would_change:answers.RX, reviewed_by:answers.RW, cost:answers.RC, typical_pages:answers.RN, pricing_preference:answers.RM, approves:answers.RA, must_prove:answers.RK, case_management:answers.RCM, hears_from:answers.RH, side_by_side:answers.RV}};
+  // record sent to Incindra (side, readiness and flags are internal: never shown on the page)
+  const record = {submitted:new Date().toISOString(), version:"Fit Check v14 (3 Dec 2026)", ...info, answers:JSON.parse(JSON.stringify(answers)),
+    side:answers.Q1, cases_per_month:answers.Q2, fit_points:+S.fitPts.toFixed(2), fit_pct:S.pct, band:bandName, readiness_pct:S.ready,
+    points:Object.fromEntries(FIT_QS.map(k=>[k,+S.P[k].toFixed(2)])), flags:flags()};
   const refEl = $("refname"); if (refEl) { const upd=()=>{record.referral={name:$("refname").value, email:$("refemail").value};}; $("refname").oninput=upd; $("refemail").oninput=upd; $("refname").onchange=$("refemail").onchange=()=>sendReferral(record); }
-  const line = ITEMS.map((it,i)=>`${i+1}${typeof answers[it.id]==="number"?" = "+answers[it.id]:answers[it.id]}`).join(", ");
-  $("copybox").value = `Name: ${info.name}\nFirm: ${info.firm}\nEmail: ${info.email}\nRole: ${info.role}\nState: ${info.state}\nAnswers: ${line}\nFit: ${pct}% (${band})\nLead concern: ${ranked[0].name}`;
-  const mail = "mailto:info@incindra.net?subject=" + encodeURIComponent("Fit Check results - " + (info.firm||info.name)) + "&body=" + encodeURIComponent($("copybox").value + "\n\nPlease contact me about next steps.");
+  const fmt = a => Array.isArray(a) ? a.join("; ") : a;
+  const esc = t => String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  $("copybox").value = `Name: ${info.name}\nFirm: ${info.firm}\nEmail: ${info.email}\nRole: ${info.role}\nState: ${info.state}\n` +
+    QS.map((q,i)=>`${i+1}. ${q.text}\n   ${fmt(answers[q.id])}`).join("\n") + `\nFit: ${S.pct}% (${bandName})`;
+  $("answerslist").innerHTML = `<p class="arow"><b>${esc(info.name)}</b> · ${esc(info.firm)} · ${esc(info.email)}</p>` + QS.map((q,i)=>`<div class="arow"><span class="aq">${i+1}. ${esc(q.text)}</span><span class="aa">${esc(fmt(answers[q.id]))}</span></div>`).join("") + `<p class="arow"><b>Your fit: ${S.pct}% · ${esc(bandName)}</b></p>`;
   $("cta").insertAdjacentHTML("afterbegin", `<p class="eyebrow">Your next step</p>`);
-  $("cta").insertAdjacentHTML("beforeend", `<div class="sendrow"><a class="btn" id="sendmail" href="${mail}" target="_blank" rel="noopener">Email my results to Incindra</a> <button class="btn ghost" id="printres" type="button">Print or save my results</button><p class="note">Email opens your own email with your answers already filled in. Press send and Incindra will reply to set up the next step. Print lets you print your results or save them as a PDF.</p></div>`);
+  $("cta").insertAdjacentHTML("beforeend", `<div class="sendrow"><button class="btn ghost" id="printres" type="button">Print or save my results</button><p class="note">Your Fit Check results are sent to Incindra automatically. Print lets you keep a copy of your results or save them as a PDF.</p></div>`);
   show("p-result"); $("bar").style.width="100%";
-  $("printres").onclick = () => { document.querySelectorAll("#p-result details").forEach(d=>d.open=true); try { window.print(); } catch(e) { $("sendstate").textContent = "Printing is blocked in this preview. Use your browser\u2019s Print command instead."; } };
+  $("printres").onclick = () => { document.querySelectorAll("#p-result details").forEach(d=>d.open=true); try { window.print(); } catch(e) { $("sendstate").textContent = "Printing is blocked in this preview. Use your browser’s Print command instead."; } };
   if (sendable()){
     post(flatten(record))
-      .then(r=>{$("sendstate").textContent = r.ok ? "Your results were sent to Incindra." : "Your results could not be sent. Please copy them into an email to info@incindra.net.";})
+      .then(r=>{$("sendstate").textContent = r.ok ? "" : "Your results could not be sent automatically. Please copy your answers into an email to info@incindra.net.";})
       .catch(()=>{$("sendstate").textContent="Your results could not be sent. Please copy them into an email to info@incindra.net.";});
-  } else {
-    $("sendstate").textContent = "";
-  }
+  } else { $("sendstate").textContent = ""; }
 }
 // ---- Sending results to Formspree
 function sendable(){ return /^https?:\/\//.test(SETTINGS.SUBMIT_URL); }
 function post(data){ return fetch(SETTINGS.SUBMIT_URL,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)}); }
-// Formspree shows nested objects as raw JSON, so the contact details, the fit and each answer go in as their own readable fields.
+// Formspree shows nested objects as raw JSON, so the contact details, the fit and each answer go in as their own readable fields. Lists are joined with "; ".
 function flatten(rec){
-  const out = {_subject:"Incindra Fit Check result", _gotcha:$("gotcha").value,
-    name:rec.name, email:rec.email, firm:rec.firm, role:rec.role, state:rec.state, phone:rec.phone, consent:rec.consent?"Yes":"No",
-    fit:rec.match_pct+"% ("+rec.band+")", lead_concern:rec.lead_concern, second_concern:rec.second_concern, ready_0_10:rec.ready_0_10, submitted:rec.submitted};
-  ITEMS.forEach((it,i)=>{ const a=rec.answers[it.id]; let v;
-    if (a===undefined||a==="") v="(no answer)";
-    else if (typeof a==="number") v=a+" / 10";
-    else if (Array.isArray(a)) v=a.map(l=>l+". "+it.opts[LL.indexOf(l)]).join("; ");
-    else if (it.kind==="text") v=a;
-    else v=a+". "+it.opts[LL.indexOf(a)];
-    out["Q"+String(i+1).padStart(2,"0")+" "+it.text]=v; });
+  const fmt = a => a===undefined||a==="" ? "(no answer)" : Array.isArray(a) ? a.join("; ") : typeof a==="number" ? a+" / 10" : a;
+  const out = {_subject:"Incindra Fit Check result", _gotcha:$("gotcha").value, stage:"Finished", version:rec.version,
+    name:rec.name, email:rec.email, firm:rec.firm, role:rec.role, state:rec.state, phone:rec.phone, consent:rec.consent?"Yes":"No", updates:rec.updates?"Yes":"No",
+    fit_pct:rec.fit_pct, band:rec.band, fit_points:rec.fit_points, readiness_pct:rec.readiness_pct, side:rec.side, cases_per_month:rec.cases_per_month,
+    flags:rec.flags.length ? rec.flags.join("; ") : "None", submitted:rec.submitted};
+  QS.forEach((q,i)=>{ out["Q"+String(i+1).padStart(2,"0")+" "+q.text]=fmt(rec.answers[q.id]); });
+  FIT_QS.forEach(k=>{ out["points_"+k]=rec.points[k]; });
   return out;
+}
+// Contact details go in as soon as the questions begin (the required box says so), so a lead who stops partway still reaches Incindra. Sent once per set of details.
+let startSent="";
+function sendStart(i){
+  if(!sendable()||!i.consent) return;
+  const key=[i.name,i.email,i.firm,i.role,i.state,i.phone,i.updates].join("|"); if(key===startSent) return; startSent=key;
+  post({_subject:"Incindra Fit Check started", _gotcha:$("gotcha").value, stage:"Started", name:i.name, email:i.email, firm:i.firm, role:i.role, state:i.state, phone:i.phone, consent:"Yes", updates:i.updates?"Yes":"No", started:new Date().toISOString()}).catch(()=>{});
 }
 // The referral box appears after the result is sent, so a referral goes in as a short follow-up, once the typing settles.
 let refTimer=0;
