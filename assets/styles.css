@@ -334,6 +334,8 @@ section > .wrap{padding-block:clamp(64px,8vw,104px)}
 .form-status:empty{display:none}
 .form-status.sent{color:var(--jade);font-family:var(--display);font-weight:600}
 .form-status.err{color:var(--warn)}
+.form-next{margin-top:16px}
+.form-next[hidden]{display:none}
 @media (min-width:1024px){.cta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 
 /* CTA band */

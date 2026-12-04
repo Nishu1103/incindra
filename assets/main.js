@@ -394,7 +394,7 @@ const FORMSPREE = { demo: 'https://formspree.io/f/mnppbgqp' };
   /* Demo request form (Formspree) */
   var form = doc.getElementById('demoForm');
   if (form) {
-    var status = form.querySelector('.form-status'), submit = form.querySelector('button[type="submit"]');
+    var status = form.querySelector('.form-status'), next = form.querySelector('.form-next'), submit = form.querySelector('button[type="submit"]');
     var fill = function () {
       if (new URLSearchParams(location.search).get('role') === 'platform') form.elements.role.value = 'ADR or claims platform';
       form.elements.page.value = location.pathname;
@@ -424,12 +424,14 @@ const FORMSPREE = { demo: 'https://formspree.io/f/mnppbgqp' };
       var bad = Object.keys(CHECKS).map(function (n) { return form.elements[n]; }).filter(function (el) { return !validate(el); });
       if (bad.length) { setStatus('', ''); bad[0].focus(); return; }
       submit.disabled = true; form.setAttribute('aria-busy', 'true');
+      if (next) next.hidden = true;
       setStatus('Sending…', '');
       fetch(FORMSPREE.demo, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           form.reset(); fill(); tried = false;
           setStatus('Thanks. We received your request and will reply by email.', 'sent');
+          if (next) next.hidden = false; // after a successful send only: save the contact card, or watch the intro
         })
         .catch(function () {
           setStatus('Something went wrong. Please try again, or email us at info@incindra.net.', 'err');
