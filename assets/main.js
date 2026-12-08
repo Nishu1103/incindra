@@ -362,6 +362,28 @@ const FORMSPREE = { demo: 'https://formspree.io/f/mnppbgqp' };
   /* Videos (About and Home): a poster until play is pressed, then the youtube-nocookie player. A placeholder ID shows "Video coming soon".
      Starting one video returns any other playing video to its poster, so two never play at once. */
   var stopPlaying = null;
+  /* A video can reveal an element once it has played to a given second (Home: "Contact Incindra" at 2:00, via data-reveal and data-reveal-at).
+     Once told someone is listening, the youtube-nocookie player reports its position by postMessage. If it never reports, a timer from play stands in. */
+  var YT_ORIGIN = 'https://www.youtube-nocookie.com';
+  var watchFor = function (f, at, el) {
+    var heard = false, t0 = Date.now(), tries = 0, ping = 0, backup = 0;
+    var done = function () { el.removeAttribute('data-wait'); window.removeEventListener('message', onMsg); clearInterval(ping); clearTimeout(backup); };
+    var onMsg = function (e) {
+      if (e.origin !== YT_ORIGIN || e.source !== f.contentWindow) return;
+      var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+      var info = d && d.info; if (!info) return;
+      heard = true; clearInterval(ping);
+      if (info.currentTime >= at || info.playerState === 0) done();
+    };
+    window.addEventListener('message', onMsg);
+    f.addEventListener('load', function () {
+      ping = setInterval(function () {
+        if (heard || ++tries > 20 || !f.contentWindow) { clearInterval(ping); return; }
+        f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT_ORIGIN);
+      }, 500);
+    });
+    backup = setTimeout(function () { if (!heard) backup = setTimeout(done, Math.max(0, at * 1000 - (Date.now() - t0))); }, 10000);
+  };
   $$('.vid').forEach(function (v) {
     var id = v.getAttribute('data-yt'), title = v.getAttribute('data-title'), len = v.getAttribute('data-len');
     var ok = /^[\w-]{11}$/.test(id) && id.indexOf('YT_') !== 0;
@@ -383,7 +405,9 @@ const FORMSPREE = { demo: 'https://formspree.io/f/mnppbgqp' };
       if (stopPlaying) stopPlaying();
       stopPlaying = function () { v.replaceChildren(poster); v.classList.remove('playing'); stopPlaying = null; };
       var f = doc.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+      var rev = doc.getElementById(v.getAttribute('data-reveal') || ''), watch = rev && rev.hasAttribute('data-wait');
+      f.src = YT_ORIGIN + '/embed/' + id + '?autoplay=1&rel=0&playsinline=1' + (watch ? '&enablejsapi=1&origin=' + encodeURIComponent(location.origin) : '');
+      if (watch) watchFor(f, +v.getAttribute('data-reveal-at') || 0, rev);
       f.title = title + ' (video)';
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
